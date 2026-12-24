@@ -99,11 +99,9 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 6px;
+            margin-bottom: 0;
             letter-spacing: -0.5px;
         }
-
-        .app-header p { color: var(--text-secondary); font-size: 0.9rem; }
 
         /* ===== NAVIGATION TABS ===== */
         .nav-tabs {
@@ -239,7 +237,7 @@
             animation: cardAppear 0.3s ease;
             display: flex;
             flex-direction: column;
-            touch-action: pan-y;
+            touch-action: manipulation;
             -webkit-touch-callout: none;
             cursor: pointer;
         }
@@ -723,7 +721,6 @@
 
             .app-header { padding: 10px 10px 10px; }
             .app-header h1 { font-size: 1.45rem; }
-            .app-header p { font-size: 0.78rem; }
 
             .nav-tab { padding: 7px 12px; font-size: 0.78rem; gap: 4px; }
             .nav-tab .tab-count { padding: 1px 5px; font-size: 0.65rem; min-width: 18px; }
@@ -777,10 +774,9 @@
         </div>
     </div>
 
-    <!-- HEADER -->
+    <!-- HEADER (بدون النص التوضيحي) -->
     <header class="app-header">
         <h1><i class="fa-solid fa-clapperboard"></i> <span data-i18n="appTitle"></span></h1>
-        <p><span data-i18n="longPressHint"></span></p>
     </header>
 
     <!-- NAVIGATION TABS -->
@@ -881,7 +877,6 @@
                     <input type="text" id="itemTitle" required>
                 </div>
 
-                <!-- صندوق الصورة (سحب وإفلات أو اختيار من المعرض) -->
                 <div class="form-group">
                     <label><span data-i18n="labelPoster"></span></label>
                     <div class="poster-dropzone" id="posterDropzone">
@@ -897,7 +892,6 @@
                     </div>
                 </div>
 
-                <!-- رابط الغلاف بالأسفل -->
                 <div class="form-group">
                     <label for="itemPoster"><span data-i18n="labelPosterUrl"></span></label>
                     <input type="url" id="itemPoster" placeholder="https://example.com/poster.jpg">
@@ -967,7 +961,6 @@
         const translations = {
             ar: {
                 appTitle: 'قائمتي السينمائية',
-                longPressHint: 'اضغط مرة للملاحظة، واضغط مطولاً لتحريك الترتيب',
                 navMovies: 'أفلام',
                 navMarvel: 'عالم مارفل',
                 navSeries: 'مسلسلات',
@@ -1020,7 +1013,6 @@
             },
             en: {
                 appTitle: 'My Cinematic Watchlist',
-                longPressHint: 'Tap for note, long press to reorder',
                 navMovies: 'Movies',
                 navMarvel: 'Marvel',
                 navSeries: 'Series',
@@ -1073,7 +1065,6 @@
             },
             ku: {
                 appTitle: 'لیستی سینەمایی من',
-                longPressHint: 'کلیک بکە بۆ تێبینی، بە درێژی کلیک بکە بۆ ڕێکخستنەوە',
                 navMovies: 'فیلمەکان',
                 navMarvel: 'جیهانی ماڕڤڵ',
                 navSeries: 'زنجیرەکان',
@@ -1367,7 +1358,7 @@
             if (modalOverlay.classList.contains('active')) {
                 const editId = document.getElementById('editId').value;
                 document.getElementById('modalTitle').innerHTML = `<i class="fa-solid ${editId ? 'fa-pen' : 'fa-plus'}"></i> ${t(editId ? 'modalEditTitle' : 'modalAddTitle')}`;
-                setModalPoster(modalPosterValue);
+                renderPosterUI();
             }
 
             document.getElementById('langSelect').value = lang;
@@ -1466,10 +1457,14 @@
             updateCounts();
         }
 
-        // ===== DRAG / REORDER + SINGLE TAP NOTE =====
+        // ===== DRAG / REORDER + DOUBLE TAP NOTE =====
         const dragToolbar = document.getElementById('dragToolbar');
         let pressTimer = null;
         let lastTouchTime = 0;
+        let lastTapCard = null;
+        let lastTapTime = 0;
+        const DOUBLE_TAP_DELAY = 350;
+
         let dragState = {
             active: false,
             selectedCard: null,
@@ -1478,8 +1473,7 @@
             startY: 0,
             moved: false,
             longPressTriggered: false,
-            tapCard: null,
-            pointerId: null
+            tapCard: null
         };
 
         function getCardFromEvent(e) {
@@ -1521,6 +1515,8 @@
             dragState.selectedCard = card;
             dragState.sectionKey = card.dataset.section;
             dragState.tapCard = null;
+            lastTapCard = null;
+            lastTapTime = 0;
 
             if (navigator.vibrate) navigator.vibrate(35);
 
@@ -1540,6 +1536,7 @@
                     pressTimer = null;
                     dragState.moved = true;
                     dragState.tapCard = null;
+                    lastTapCard = null;
                 }
                 return;
             }
@@ -1592,11 +1589,22 @@
             }
 
             if (!dragState.active) {
+                // ضغطتان سريعتان تفتح الملاحظة
                 if (hadTimer && !dragState.longPressTriggered && !dragState.moved && dragState.tapCard) {
                     const card = dragState.tapCard;
-                    dragState.tapCard = null;
-                    if (card && card.isConnected && !isModalOpen()) {
-                        openNoteModal(card.dataset.section, card.dataset.id);
+                    const now = Date.now();
+                    const sameCard = (lastTapCard === card);
+                    const withinTime = (now - lastTapTime) < DOUBLE_TAP_DELAY;
+
+                    if (sameCard && withinTime) {
+                        lastTapCard = null;
+                        lastTapTime = 0;
+                        if (card.isConnected && !isModalOpen()) {
+                            openNoteModal(card.dataset.section, card.dataset.id);
+                        }
+                    } else {
+                        lastTapCard = card;
+                        lastTapTime = now;
                     }
                 }
                 dragState.tapCard = null;
@@ -1667,6 +1675,8 @@
             dragState.selectedCard = null;
             dragState.sectionKey = null;
             dragState.tapCard = null;
+            lastTapCard = null;
+            lastTapTime = 0;
             dragToolbar.classList.remove('active');
         }
 
@@ -1841,7 +1851,6 @@
             }
         }
 
-        // أحداث صندوق الصورة
         const dz = document.getElementById('posterDropzone');
         const fileInput = document.getElementById('posterFileInput');
 
@@ -1885,14 +1894,12 @@
             renderPosterUI();
         });
 
-        // رابط الغلاف (في الأسفل) يحدّث المعاينة
         document.getElementById('itemPoster').addEventListener('input', function() {
             const v = this.value.trim();
             modalPosterValue = v;
             renderPosterUI();
         });
 
-        // لصق صورة من الحافظة (Ctrl+V) أثناء فتح النافذة
         document.addEventListener('paste', (e) => {
             if (!document.getElementById('modalOverlay').classList.contains('active')) return;
             const items = (e.clipboardData && e.clipboardData.items) || [];
