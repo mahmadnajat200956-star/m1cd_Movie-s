@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمتي السينمائية | My Watchlist</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-nav: #0f0f18;
+            --border-color: #1e1e2e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --imdb-gold: #f5c518;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --radius: 14px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 90px;
+            background-image: 
+                radial-gradient(ellipse at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            direction: ltr;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px 0;
+            margin-bottom: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.35rem;
+            transition: color 0.2s ease, transform 0.2s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .lang-selector {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-nav);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 30px;
+        }
+
+        .lang-selector i {
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+        }
+
+        .lang-selector select {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .lang-selector select option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        /* ===== HEADER ===== */
+        .app-header { text-align: center; padding: 12px 15px 15px; }
+
+        .app-header h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .app-header p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* ===== NAVIGATION TABS ===== */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 10px 16px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: var(--bg-nav);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 9px 16px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-tab i { font-size: 1rem; }
+
+        .nav-tab .tab-count {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav-tab.active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .nav-tab.active .tab-count {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
+
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .section-header h2 i {
+            color: var(--accent-blue);
+            font-size: 1.2rem;
+        }
+
+        .section-count {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 12px rgba(59, 130, 246, 0.3);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        /* ===== ADD BUTTON ===== */
+        .add-btn-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .add-btn {
+            background: var(--accent-gradient);
+            border: none;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(59, 130, 246, 0.5);
+        }
+
+        /* ===== CARDS GRID ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            animation: cardAppear 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            touch-action: pan-y;
+            -webkit-touch-callout: none;
+            cursor: pointer;
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .card.dragging {
+            transform: scale(1.06) !important;
+            border: 2px solid var(--accent-blue) !important;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.8) !important;
+            z-index: 100;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .card.selected-reorder {
+            border: 2px solid var(--accent-purple) !important;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.7) !important;
+            transform: scale(1.03);
+        }
+
+        /* غلاف + شارات فوقه */
+        .card-poster-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            background: #1a1a2e;
+            overflow: hidden;
+        }
+
+        .card-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .card-poster-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #12121a);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            gap: 6px;
+            padding: 8px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .card-poster-placeholder i { font-size: 2rem; opacity: 0.3; }
+        .card-poster-placeholder span { font-size: 0.68rem; opacity: 0.6; }
+
+        .badge-year,
+        .badge-imdb {
+            position: absolute;
+            top: 6px;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.62rem;
+            font-weight: 800;
+            line-height: 1.2;
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .badge-year {
+            inset-inline-start: 6px;
+            background: rgba(10, 10, 15, 0.82);
+            color: #dbeafe;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+        }
+
+        .badge-imdb {
+            inset-inline-end: 6px;
+            background: rgba(10, 10, 15, 0.85);
+            color: var(--imdb-gold);
+            border: 1px solid rgba(245, 197, 24, 0.65);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .badge-note {
+            position: absolute;
+            bottom: 6px;
+            inset-inline-end: 6px;
+            background: rgba(59, 130, 246, 0.92);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .card-body {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-note-preview {
+            font-size: 0.68rem;
+            color: #93c5fd;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 6px;
+            padding: 3px 6px;
+            margin-bottom: 7px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .card-actions button {
+            flex: 1;
+            padding: 6px 0;
+            border-radius: 7px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .card-actions button:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .card-actions button.delete-btn:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 50px 15px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .empty-state i { font-size: 3rem; opacity: 0.2; }
+        .empty-state p { font-size: 1rem; font-weight: 600; }
+
+        /* ===== DRAG TOOLBAR ===== */
+        .drag-toolbar {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: #161622;
+            border: 1px solid var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(59, 130, 246, 0.4);
+            padding: 10px 16px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2000;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+            max-width: 96vw;
+            overflow-x: auto;
+        }
+
+        .drag-toolbar.active {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .drag-toolbar .drag-hint {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .drag-toolbar button {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+
+        .drag-toolbar button:hover,
+        .drag-toolbar button:active {
+            background: var(--accent-gradient);
+            border-color: transparent;
+        }
+
+        .drag-toolbar button.done-btn {
+            background: var(--accent-gradient);
+            border: none;
+        }
+
+        /* ===== MODALS (عام) ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 450px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            animation: modalAppear 0.3s ease;
+        }
+
+        @keyframes modalAppear {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal h2 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal h2 i { color: var(--accent-blue); }
+
+        .form-group { margin-bottom: 13px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .form-row .form-group { flex: 1; }
+
+        .modal-actions { display: flex; gap: 8px; margin-top: 18px; }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 9px;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-secondary);
+        }
+
+        .btn-save { background: var(--accent-gradient); color: white; }
+
+        /* ===== نافذة الملاحظة (Note Modal) ===== */
+        .note-modal-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .note-modal-poster {
+            width: 52px;
+            height: 76px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #1a1a2e;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .note-modal-info h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .note-modal-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .note-modal-meta .meta-imdb {
+            color: var(--imdb-gold);
+            font-weight: 700;
+        }
+
+        .quick-note-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .quick-note-btns button {
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: #93c5fd;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quick-note-btns button:hover {
+            background: rgba(59, 130, 246, 0.25);
+            color: white;
+        }
+
+        .note-clear-btn {
+            background: transparent !important;
+            border-color: rgba(239, 68, 68, 0.4) !important;
+            color: #f87171 !important;
+        }
+
+        /* ===== تخصيص الهاتف ===== */
+        @media (max-width: 600px) {
+            .top-bar { padding: 10px 12px 0; }
+            .social-links { gap: 10px; }
+            .social-links a { font-size: 1.2rem; }
+            .lang-selector { padding: 5px 10px; }
+            .lang-selector select { font-size: 0.75rem; }
+
+            .app-header { padding: 10px 10px 10px; }
+            .app-header h1 { font-size: 1.45rem; }
+            .app-header p { font-size: 0.78rem; }
+
+            .nav-tab {
+                padding: 7px 12px;
+                font-size: 0.78rem;
+                gap: 4px;
+            }
+            .nav-tab .tab-count {
+                padding: 1px 5px;
+                font-size: 0.65rem;
+                min-width: 18px;
+            }
+
+            .container { padding: 0 8px; }
+
+            .section-header { padding: 10px 14px; }
+            .section-header h2 { font-size: 0.95rem; gap: 8px; }
+            .section-count { padding: 3px 10px; font-size: 0.8rem; min-width: 32px; }
+
+            .add-btn { padding: 8px 18px; font-size: 0.82rem; }
+
+            .cards-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .card-body { padding: 6px; }
+
+            .card-title {
+                font-size: 0.7rem;
+                margin-bottom: 4px;
+                line-height: 1.25;
+            }
+
+            .card-note-preview {
+                font-size: 0.58rem;
+                padding: 2px 4px;
+                margin-bottom: 5px;
+            }
+
+            .badge-year,
+            .badge-imdb {
+                font-size: 0.55rem;
+                padding: 1px 4px;
+                top: 4px;
+            }
+            .badge-year { inset-inline-start: 4px; }
+            .badge-imdb { inset-inline-end: 4px; }
+            .badge-note { width: 18px; height: 18px; font-size: 0.55rem; bottom: 4px; inset-inline-end: 4px; }
+
+            .card-actions {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .card-actions button {
+                padding: 4px 0;
+                font-size: 0.65rem;
+                gap: 3px;
+            }
+
+            .drag-toolbar .drag-hint { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="social-links">
+            <a href="https://www.tiktok.com/@m1c_d" target="_blank" title="@m1c_d"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://t.me/m1c_d" target="_blank" title="@m1c_d"><i class="fa-brands fa-telegram"></i></a>
+            <a href="https://www.snapchat.com/add/m1c_d" target="_blank" title="@m1c_d"><i class="fa-brands fa-snapchat"></i></a>
+        </div>
+        <div class="lang-selector">
+            <i class="fa-solid fa-globe"></i>
+            <select id="langSelect">
+                <option value="ar">عربي</option>
+                <option value="en">English</option>
+                <option value="ku">کوردی</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <h1><i class="fa-solid fa-clapperboard"></i> <span data-i18n="appTitle"></span></h1>
+        <p><span data-i18n="longPressHint"></span></p>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-section="movies">
+            <i class="fa-solid fa-film"></i> <span data-i18n="navMovies"></span>
+            <span class="tab-count" id="tab-count-movies">0</span>
+        </button>
+        <button class="nav-tab" data-section="marvel">
+            <i class="fa-solid fa-shield-halved"></i> <span data-i18n="navMarvel"></span>
+            <span class="tab-count" id="tab-count-marvel">0</span>
+        </button>
+        <button class="nav-tab" data-section="series">
+            <i class="fa-solid fa-tv"></i> <span data-i18n="navSeries"></span>
+            <span class="tab-count" id="tab-count-series">0</span>
+        </button>
+        <button class="nav-tab" data-section="watchlist">
+            <i class="fa-solid fa-hourglass-half"></i> <span data-i18n="navWatchlist"></span>
+            <span class="tab-count" id="tab-count-watchlist">0</span>
+        </button>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <section id="section-movies" class="section active">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-film"></i> <span data-i18n="sectionMovies"></span></h2>
+                <span class="section-count" id="count-movies">0</span>
+            </div>
+            <div class="add-btn-wrapper">
+                <button class="add-btn" onclick="openModal('movies')">
+                    <i class="fa-solid fa-plus"></i> <span data-i18n="addMovie"></span>
+                </button>
+            </div>
+            <div class="cards-grid" id="grid-movies"></div>
+        </section>
+
+        <section id="section-marvel" class="section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-shield-halved"></i> <span data-i18n="sectionMarvel"></span></h2>
+                <span class="section-count" id="count-marvel">0</span>
+            </div>
+            <div class="add-btn-wrapper">
+                <button class="add-btn" onclick="openModal('marvel')">
+                    <i class="fa-solid fa-plus"></i> <span data-i18n="addMarvel"></span>
+                </button>
+            </div>
+            <div class="cards-grid" id="grid-marvel"></div>
+        </section>
+
+        <section id="section-series" class="section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-tv"></i> <span data-i18n="sectionSeries"></span></h2>
+                <span class="section-count" id="count-series">0</span>
+            </div>
+            <div class="add-btn-wrapper">
+                <button class="add-btn" onclick="openModal('series')">
+                    <i class="fa-solid fa-plus"></i> <span data-i18n="addSeries"></span>
+                </button>
+            </div>
+            <div class="cards-grid" id="grid-series"></div>
+        </section>
+
+        <section id="section-watchlist" class="section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-hourglass-half"></i> <span data-i18n="sectionWatchlist"></span></h2>
+                <span class="section-count" id="count-watchlist">0</span>
+            </div>
+            <div class="add-btn-wrapper">
+                <button class="add-btn" onclick="openModal('watchlist')">
+                    <i class="fa-solid fa-plus"></i> <span data-i18n="addWatchlist"></span>
+                </button>
+            </div>
+            <div class="cards-grid" id="grid-watchlist"></div>
+        </section>
+
+    </main>
+
+    <!-- DRAG TOOLBAR -->
+    <div class="drag-toolbar" id="dragToolbar">
+        <span class="drag-hint"><i class="fa-solid fa-hand-pointer"></i> <span data-i18n="dragHint"></span></span>
+        <button onclick="moveDragged('top')"><i class="fa-solid fa-arrow-up"></i> <span data-i18n="dragTop"></span></button>
+        <button onclick="moveDragged('bottom')"><i class="fa-solid fa-arrow-down"></i> <span data-i18n="dragBottom"></span></button>
+        <button class="done-btn" onclick="finishDrag()"><i class="fa-solid fa-check"></i> <span data-i18n="dragDone"></span></button>
+    </div>
+
+    <!-- MODAL (إضافة/تعديل) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2 id="modalTitle"></h2>
+            <form id="itemForm">
+                <input type="hidden" id="editId">
+                <input type="hidden" id="editSection">
+                
+                <div class="form-group">
+                    <label for="itemTitle"><span data-i18n="labelName"></span> <span style="color: #ef4444;">*</span></label>
+                    <input type="text" id="itemTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemPoster"><span data-i18n="labelPoster"></span></label>
+                    <input type="url" id="itemPoster" placeholder="https://example.com/poster.jpg">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemYear"><span data-i18n="labelYear"></span></label>
+                        <input type="text" id="itemYear" placeholder="2024">
+                    </div>
+                    <div class="form-group">
+                        <label for="itemImdb"><span data-i18n="labelImdb"></span></label>
+                        <input type="text" id="itemImdb" placeholder="8.5">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemSection"><span data-i18n="labelSection"></span></label>
+                    <select id="itemSection">
+                        <option value="movies" data-i18n="optionMovies"></option>
+                        <option value="marvel" data-i18n="optionMarvel"></option>
+                        <option value="series" data-i18n="optionSeries"></option>
+                        <option value="watchlist" data-i18n="optionWatchlist"></option>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()"><span data-i18n="cancel"></span></button>
+                    <button type="submit" class="btn-save"><i class="fa-solid fa-check"></i> <span data-i18n="save"></span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- NOTE MODAL (الملاحظة بالضغطة الواحدة) -->
+    <div class="modal-overlay" id="noteModalOverlay">
+        <div class="modal">
+            <div class="note-modal-header">
+                <img id="noteModalPoster" class="note-modal-poster" src="" alt="" style="display:none;" onerror="this.style.display='none'">
+                <div class="note-modal-info">
+                    <h3 id="noteModalTitle"></h3>
+                    <div class="note-modal-meta" id="noteModalMeta"></div>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 6px;">
+                <label for="noteText"><i class="fa-solid fa-note-sticky" style="color: var(--accent-blue);"></i> <span data-i18n="noteLabel"></span></label>
+                <textarea id="noteText" rows="4"></textarea>
+            </div>
+
+            <div class="quick-note-btns" id="quickNoteBtns">
+                <button type="button" onclick="appendQuickNote('today')" data-i18n="quickToday"></button>
+                <button type="button" onclick="appendQuickNote('watched')" data-i18n="quickWatched"></button>
+                <button type="button" onclick="appendQuickNote('where')" data-i18n="quickWhere"></button>
+                <button type="button" class="note-clear-btn" onclick="clearNoteText()" data-i18n="clearNote"></button>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeNoteModal()"><span data-i18n="cancel"></span></button>
+                <button type="button" class="btn-save" onclick="saveNote()"><i class="fa-solid fa-check"></i> <span data-i18n="saveNote"></span></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== TRANSLATIONS =====
+        const translations = {
+            ar: {
+                appTitle: 'قائمتي السينمائية',
+                longPressHint: 'اضغط مرة للملاحظة، واضغط مطولاً لتحريك الترتيب',
+                navMovies: 'أفلام',
+                navMarvel: 'عالم مارفل',
+                navSeries: 'مسلسلات',
+                navWatchlist: 'مشاهدة لاحقاً',
+                sectionMovies: 'أفلام',
+                sectionMarvel: 'عالم مارفل',
+                sectionSeries: 'مسلسلات',
+                sectionWatchlist: 'مشاهدة لاحقاً',
+                addMovie: 'إضافة فيلم جديد',
+                addMarvel: 'إضافة عمل من مارفل',
+                addSeries: 'إضافة مسلسل جديد',
+                addWatchlist: 'إضافة للمشاهدة اللاحقة',
+                edit: 'تعديل',
+                delete: 'حذف',
+                modalAddTitle: 'إضافة عمل جديد',
+                modalEditTitle: 'تعديل العمل',
+                labelName: 'الاسم',
+                labelPoster: 'رابط الغلاف (URL)',
+                labelYear: 'سنة النزول',
+                labelImdb: 'تقييم IMDb',
+                labelSection: 'القسم',
+                optionMovies: 'أفلام',
+                optionMarvel: 'عالم مارفل',
+                optionSeries: 'مسلسلات',
+                optionWatchlist: 'مشاهدة لاحقاً',
+                cancel: 'إلغاء',
+                save: 'حفظ',
+                emptyTitle: 'هذا القسم فارغ حالياً',
+                emptySubtitle: 'اضغط على "إضافة" لبدء بناء قائمتك',
+                dragHint: 'اسحب أو اختر مكان:',
+                dragTop: 'للأول',
+                dragBottom: 'للأخير',
+                dragDone: 'تم',
+                confirmDeletePrefix: 'هل أنت متأكد من حذف',
+                alertTitle: 'الرجاء إدخال اسم العمل الفني',
+                noPoster: 'لا يوجد غلاف',
+                noteLabel: 'ملاحظاتك (تاريخ المشاهدة، المكان، رأيك...)',
+                notePlaceholder: 'مثلاً: شاهدته يوم 2025/01/10 على Netflix مع الأصدقاد...',
+                saveNote: 'حفظ الملاحظة',
+                quickToday: '📅 شاهدته اليوم',
+                quickWatched: '✅ تمت المشاهدة',
+                quickWhere: '📍 المكان: ',
+                clearNote: '🗑 مسح'
+            },
+            en: {
+                appTitle: 'My Cinematic Watchlist',
+                longPressHint: 'Tap for note, long press to reorder',
+                navMovies: 'Movies',
+                navMarvel: 'Marvel',
+                navSeries: 'Series',
+                navWatchlist: 'Watch Later',
+                sectionMovies: 'Movies',
+                sectionMarvel: 'Marvel',
+                sectionSeries: 'Series',
+                sectionWatchlist: 'Watch Later',
+                addMovie: 'Add New Movie',
+                addMarvel: 'Add Marvel Title',
+                addSeries: 'Add New Series',
+                addWatchlist: 'Add to Watch Later',
+                edit: 'Edit',
+                delete: 'Delete',
+                modalAddTitle: 'Add New Item',
+                modalEditTitle: 'Edit Item',
+                labelName: 'Name',
+                labelPoster: 'Poster URL',
+                labelYear: 'Release Year',
+                labelImdb: 'IMDb Rating',
+                labelSection: 'Section',
+                optionMovies: 'Movies',
+                optionMarvel: 'Marvel',
+                optionSeries: 'Series',
+                optionWatchlist: 'Watch Later',
+                cancel: 'Cancel',
+                save: 'Save',
+                emptyTitle: 'This section is currently empty',
+                emptySubtitle: 'Click "Add" to start building your list',
+                dragHint: 'Drag or choose position:',
+                dragTop: 'To Top',
+                dragBottom: 'To Bottom',
+                dragDone: 'Done',
+                confirmDeletePrefix: 'Are you sure you want to delete',
+                alertTitle: 'Please enter the title',
+                noPoster: 'No poster',
+                noteLabel: 'Your Notes (watch date, where, thoughts...)',
+                notePlaceholder: 'e.g. Watched on 2025/01/10 on Netflix...',
+                saveNote: 'Save Note',
+                quickToday: '📅 Watched Today',
+                quickWatched: '✅ Watched',
+                quickWhere: '📍 Where: ',
+                clearNote: '🗑 Clear'
+            },
+            ku: {
+                appTitle: 'لیستی سینەمایی من',
+                longPressHint: 'کلیک بکە بۆ تێبینی، بە درێژی کلیک بکە بۆ ڕێکخستنەوە',
+                navMovies: 'فیلمەکان',
+                navMarvel: 'جیهانی ماڕڤڵ',
+                navSeries: 'زنجیرەکان',
+                navWatchlist: 'دواتر ببینرێت',
+                sectionMovies: 'فیلمەکان',
+                sectionMarvel: 'جیهانی ماڕڤڵ',
+                sectionSeries: 'زنجیرەکان',
+                sectionWatchlist: 'دواتر ببینرێت',
+                addMovie: 'زیادکردنی فیلمی نوێ',
+                addMarvel: 'زیادکردنی بەرهەمی ماڕڤڵ',
+                addSeries: 'زیادکردنی زنجیرەی نوێ',
+                addWatchlist: 'زیادکردن بۆ دواتر',
+                edit: 'دەستکاری',
+                delete: 'سڕینەوە',
+                modalAddTitle: 'زیادکردنی بەرهەمی نوێ',
+                modalEditTitle: 'دەستکاری بەرهەم',
+                labelName: 'ناو',
+                labelPoster: 'لینکی بەرگ (URL)',
+                labelYear: 'ساڵی دەرچوون',
+                labelImdb: 'هەڵسەنگاندنی IMDb',
+                labelSection: 'بەش',
+                optionMovies: 'فیلمەکان',
+                optionMarvel: 'جیهانی ماڕڤڵ',
+                optionSeries: 'زنجیرەکان',
+                optionWatchlist: 'دواتر ببینرێت',
+                cancel: 'پاشگەزبوونەوە',
+                save: 'پاشەکەوتکردن',
+                emptyTitle: 'ئەم بەشە ئێستا بەتاڵە',
+                emptySubtitle: 'کلیک لە "زیادکردن" بکە بۆ دەستپێکردنی لیستەکەت',
+                dragHint: 'ڕایبکێشە یان شوێن هەڵبژێرە:',
+                dragTop: 'بۆ یەکەم',
+                dragBottom: 'بۆ کۆتا',
+                dragDone: 'تەواو',
+                confirmDeletePrefix: 'دڵنیای لە سڕینەوەی',
+                alertTitle: 'تکایە ناوی بەرهەمەکە بنووسە',
+                noPoster: 'بەرگ نییە',
+                noteLabel: 'تێبینیەکانت (بەرواری بینین، شوێن، بیروڕا...)',
+                notePlaceholder: 'بۆ نموونە: لە 2025/01/10 بینیم...',
+                saveNote: 'پاشەکەوتکردنی تێبینی',
+                quickToday: '📅 ئەمڕۆ بینیم',
+                quickWatched: '✅ بینراوە',
+                quickWhere: '📍 شوێن: ',
+                clearNote: '🗑 سڕینەوە'
+            }
+        };
+
+        let currentLang = localStorage.getItem('cineWatchlistLang') || 'ar';
+
+        function t(key) {
+            return (translations[currentLang] && translations[currentLang][key]) || key;
+        }
+
+        // ===== DATA =====
+        const DATA_VERSION = 'v5_meta_notes';
+        const STORAGE_KEY = 'cineWatchlistData';
+        const VERSION_KEY = 'cineWatchlistVersion';
+
+        const MARVEL_39 = [
+            { id: 'mv1', title: 'Iron Man', year: '2008', imdb: '7.9', poster: 'https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg' },
+            { id: 'mv2', title: 'The Incredible Hulk', year: '2008', imdb: '6.6', poster: 'https://image.tmdb.org/t/p/w500/gKzYx79y0AQTL4UAk1cBQJ3nvrm.jpg' },
+            { id: 'mv3', title: 'Iron Man 2', year: '2010', imdb: '6.9', poster: 'https://image.tmdb.org/t/p/w500/6WBeq4fCfn7AN0o21W9qNcRF2l9.jpg' },
+            { id: 'mv4', title: 'Thor', year: '2011', imdb: '7.0', poster: 'https://image.tmdb.org/t/p/w500/prSfAi1xGrhLQNxVSUFh61xQ4Qy.jpg' },
+            { id: 'mv5', title: 'Captain America: The First Avenger', year: '2011', imdb: '6.9', poster: 'https://image.tmdb.org/t/p/w500/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg' },
+            { id: 'mv6', title: 'The Avengers', year: '2012', imdb: '8.0', poster: 'https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg' },
+            { id: 'mv7', title: 'Iron Man 3', year: '2013', imdb: '7.1', poster: 'https://image.tmdb.org/t/p/w500/qhPtAc1TKbMPqNvcdXSOn9Bn7hZ.jpg' },
+            { id: 'mv8', title: 'Thor: The Dark World', year: '2013', imdb: '6.8', poster: 'https://image.tmdb.org/t/p/w500/wp6OxE4poJ4G7c0U2ZIXasTSMR7.jpg' },
+            { id: 'mv9', title: 'Captain America: The Winter Soldier', year: '2014', imdb: '7.7', poster: 'https://image.tmdb.org/t/p/w500/tVFRpFw3xTedgPGqxW0AOI8Qhh0.jpg' },
+            { id: 'mv10', title: 'Guardians of the Galaxy', year: '2014', imdb: '8.0', poster: 'https://image.tmdb.org/t/p/w500/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg' },
+            { id: 'mv11', title: 'Avengers: Age of Ultron', year: '2015', imdb: '7.3', poster: 'https://image.tmdb.org/t/p/w500/4ssDuvEDkSArWEdyBl2X5EHvYKU.jpg' },
+            { id: 'mv12', title: 'Ant-Man', year: '2015', imdb: '7.3', poster: 'https://image.tmdb.org/t/p/w500/rQRnQfUl3kfp78nCWq8Ks04vnq1.jpg' },
+            { id: 'mv13', title: 'Captain America: Civil War', year: '2016', imdb: '7.8', poster: 'https://image.tmdb.org/t/p/w500/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg' },
+            { id: 'mv14', title: 'Doctor Strange', year: '2016', imdb: '7.5', poster: 'https://image.tmdb.org/t/p/w500/uGBVj3bEbCoZbDjjl9wTxcygko1.jpg' },
+            { id: 'mv15', title: 'Guardians of the Galaxy Vol. 2', year: '2017', imdb: '7.6', poster: 'https://image.tmdb.org/t/p/w500/y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg' },
+            { id: 'mv16', title: 'Spider-Man: Homecoming', year: '2017', imdb: '7.4', poster: 'https://image.tmdb.org/t/p/w500/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg' },
+            { id: 'mv17', title: 'Thor: Ragnarok', year: '2017', imdb: '7.9', poster: 'https://image.tmdb.org/t/p/w500/rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg' },
+            { id: 'mv18', title: 'Black Panther', year: '2018', imdb: '7.3', poster: 'https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg' },
+            { id: 'mv19', title: 'Avengers: Infinity War', year: '2018', imdb: '8.4', poster: 'https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg' },
+            { id: 'mv20', title: 'Ant-Man and the Wasp', year: '2018', imdb: '7.0', poster: 'https://image.tmdb.org/t/p/w500/cFdBCns3CKGUcppAL0tv79CD0sV.jpg' },
+            { id: 'mv21', title: 'Captain Marvel', year: '2019', imdb: '6.8', poster: 'https://image.tmdb.org/t/p/w500/AtsgWhDnHTq68L0lLsUrCnM7TjG.jpg' },
+            { id: 'mv22', title: 'Avengers: Endgame', year: '2019', imdb: '8.4', poster: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg' },
+            { id: 'mv23', title: 'Spider-Man: Far From Home', year: '2019', imdb: '7.4', poster: 'https://image.tmdb.org/t/p/w500/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg' },
+            { id: 'mv24', title: 'Black Widow', year: '2021', imdb: '6.7', poster: 'https://image.tmdb.org/t/p/w500/kwB7d51AIcyzPOBOHLCEZJkmPhQ.jpg' },
+            { id: 'mv25', title: 'Shang-Chi and the Legend of the Ten Rings', year: '2021', imdb: '7.4', poster: 'https://image.tmdb.org/t/p/w500/1BIoJGKbXjdFDAqUEiA2VHqkK1Z.jpg' },
+            { id: 'mv26', title: 'Eternals', year: '2021', imdb: '6.3', poster: 'https://image.tmdb.org/t/p/w500/lFByFSLV5WDJEv3KabbdAF959F2.jpg' },
+            { id: 'mv27', title: 'Spider-Man: No Way Home', year: '2021', imdb: '8.2', poster: 'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg' },
+            { id: 'mv28', title: 'Doctor Strange in the Multiverse of Madness', year: '2022', imdb: '6.9', poster: 'https://image.tmdb.org/t/p/w500/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg' },
+            { id: 'mv29', title: 'Thor: Love and Thunder', year: '2022', imdb: '6.2', poster: 'https://image.tmdb.org/t/p/w500/pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg' },
+            { id: 'mv30', title: 'Black Panther: Wakanda Forever', year: '2022', imdb: '6.7', poster: 'https://image.tmdb.org/t/p/w500/sv1xJUazXeYqALzczSZ3O6nkH75.jpg' },
+            { id: 'mv31', title: 'Ant-Man and the Wasp: Quantumania', year: '2023', imdb: '6.1', poster: 'https://image.tmdb.org/t/p/w500/qnqGbB22YJ7dSs4o6M7exTpNxPz.jpg' },
+            { id: 'mv32', title: 'Guardians of the Galaxy Vol. 3', year: '2023', imdb: '7.9', poster: 'https://image.tmdb.org/t/p/w500/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg' },
+            { id: 'mv33', title: 'The Marvels', year: '2023', imdb: '5.5', poster: 'https://image.tmdb.org/t/p/w500/9GBhzXMFjgcZ3FdR9w3bUMMTps5.jpg' },
+            { id: 'mv34', title: 'Deadpool & Wolverine', year: '2024', imdb: '7.7', poster: 'https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg' },
+            { id: 'mv35', title: 'Captain America: Brave New World', year: '2025', imdb: '6.1', poster: 'https://image.tmdb.org/t/p/w500/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg' },
+            { id: 'mv36', title: 'Thunderbolts*', year: '2025', imdb: '7.3', poster: 'https://image.tmdb.org/t/p/w500/hqcexYHbiTBfDIdDWxrxPtVndBX.jpg' },
+            { id: 'mv37', title: 'The Fantastic Four: First Steps', year: '2025', imdb: '7.2', poster: 'https://image.tmdb.org/t/p/w500/4AGuX3IMPzs3sc3dJrnpLZzGvUa.jpg' },
+            { id: 'mv38', title: 'Spider-Man: Brand New Day', year: '2026', imdb: 'TBA', poster: '' },
+            { id: 'mv39', title: 'Avengers: Doomsday', year: '2026', imdb: 'TBA', poster: 'https://passport-go.everyday.in.th/m/stth/2026/01/84d256eabe93f184c249265ed6a5625cd2c39e9a.jpg?format=webp' }
+        ];
+
+        const DEFAULT_DATA = {
+            movies: [
+                { id: 'm1', title: 'Retribution', year: '2023', imdb: '5.3', poster: 'https://image.tmdb.org/t/p/w500/oUmmY7QWWn7OhKlcPOnirHJpP1F.jpg' },
+                { id: 'm2', title: 'Train to Busan', year: '2016', imdb: '7.6', poster: 'https://image.tmdb.org/t/p/w500/vNVFt6dtcqnI7hqa6LFBUibuFiw.jpg' },
+                { id: 'm3', title: 'Interstellar', year: '2014', imdb: '8.7', poster: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg' },
+                { id: 'm4', title: 'Fall', year: '2022', imdb: '6.4', poster: 'https://image.tmdb.org/t/p/w500/v28T5F1IygM8vXWZIycfNEm3xcL.jpg' },
+                { id: 'm5', title: 'The Gorge', year: '2025', imdb: '6.2', poster: 'https://image.tmdb.org/t/p/w500/7iMBZzVZtG0oBug4TfqDb9ZxAOa.jpg' },
+                { id: 'm6', title: 'The Maze Runner', year: '2014', imdb: '6.8', poster: 'https://image.tmdb.org/t/p/w500/ode14q7WtDugFDp78fo9lCsmay9.jpg' },
+                { id: 'm7', title: 'The Hunger Games', year: '2012', imdb: '7.2', poster: 'https://image.tmdb.org/t/p/w500/mgZKtOvxtDX5HtUa5fAVQ5d1Afh.jpg' },
+                { id: 'm8', title: 'Extraction', year: '2020', imdb: '6.8', poster: 'https://image.tmdb.org/t/p/w500/nygOUcBKPHFTbxsYRFZVePqgPK6.jpg' },
+                { id: 'm9', title: 'The Dark Knight', year: '2008', imdb: '9.0', poster: 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg' },
+                { id: 'm10', title: 'Inception', year: '2010', imdb: '8.8', poster: 'https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg' },
+                { id: 'm11', title: 'Bird Box', year: '2018', imdb: '6.6', poster: 'https://image.tmdb.org/t/p/w500/rGfGfgL2pEPCfhIvqHXieXFn7gp.jpg' },
+                { id: 'm12', title: 'Rush Hour', year: '1998', imdb: '6.9', poster: 'https://image.tmdb.org/t/p/w500/we7wOLVFgxhzLzUt0qNe50xdIQZ.jpg' },
+                { id: 'm13', title: 'Fight Club', year: '1999', imdb: '8.8', poster: 'https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg' },
+                { id: 'm14', title: 'Lord of the Rings', year: '2001–2003', imdb: '8.9', poster: 'https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg' },
+                { id: 'm15', title: 'In Time', year: '2011', imdb: '6.7', poster: 'https://image.tmdb.org/t/p/w500/3Mwj2sIONQckOZP3YwsUXF7U5I4.jpg' },
+                { id: 'm16', title: 'Bridge to Terabithia', year: '2007', imdb: '7.2', poster: 'https://image.tmdb.org/t/p/w500/3xFxGodKPMFLheS8rujFSmLfcq4.jpg' },
+                { id: 'm17', title: 'Peninsula', year: '2020', imdb: '5.4', poster: '' },
+                { id: 'm18', title: 'Zathura', year: '2005', imdb: '6.3', poster: '' },
+                { id: 'm19', title: 'Fury', year: '2014', imdb: '7.6', poster: 'https://image.tmdb.org/t/p/w500/gNOzqsZogfnbA57INx6Net7wPcv.jpg' },
+                { id: 'm20', title: 'World War Z', year: '2013', imdb: '7.0', poster: '' },
+                { id: 'm21', title: 'Love and Monsters', year: '2020', imdb: '6.9', poster: 'https://image.tmdb.org/t/p/w500/r4Lm1XKP0VsTgHX4LG4syAwYA2I.jpg' },
+                { id: 'm22', title: 'Nowhere', year: '2023', imdb: '6.3', poster: 'https://image.tmdb.org/t/p/w500/8uvCXfpaU1VveV5w9h05OxN0zdN.jpg' },
+                { id: 'm23', title: 'Wall to Wall', year: '2016', imdb: '5.5', poster: '' },
+                { id: 'm24', title: 'Paddington', year: '2014', imdb: '7.2', poster: '' },
+                { id: 'm25', title: "Baby's Day Out", year: '1994', imdb: '6.2', poster: '' },
+                { id: 'm26', title: 'Monster House', year: '2006', imdb: '6.6', poster: 'https://image.tmdb.org/t/p/w500/zCRPr4bkO3ae0U1134vJ39xZnAG.jpg' },
+                { id: 'm27', title: 'Ratatouille', year: '2007', imdb: '8.1', poster: 'https://image.tmdb.org/t/p/w500/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg' },
+                { id: 'm28', title: 'The Polar Express', year: '2004', imdb: '6.6', poster: 'https://image.tmdb.org/t/p/w500/eOoCzH0MqeGr2taUZO4SwG416PF.jpg' },
+                { id: 'm29', title: '1408', year: '2007', imdb: '6.8', poster: 'https://image.tmdb.org/t/p/w500/yE9MCW7ZNxSw5SC1TMqm51pMBIV.jpg' },
+                { id: 'm30', title: 'Spider-Man (Tobey Maguire)', year: '2002–2007', imdb: '7.3', poster: '' },
+                { id: 'm31', title: 'Spider-Man (Andrew Garfield)', year: '2012–2014', imdb: '6.8', poster: '' },
+                { id: 'm32', title: 'Maleficent', year: '2014', imdb: '6.9', poster: 'https://image.tmdb.org/t/p/w500/bDG3yei6AJlEAK3A5wN7RwFXQ7V.jpg' },
+                { id: 'm33', title: 'Shazam!', year: '2019', imdb: '7.0', poster: 'https://image.tmdb.org/t/p/w500/xnopI5Xtky18MPhK40cZAGAOVeV.jpg' },
+                { id: 'm34', title: 'Harry Potter', year: '2001–2011', imdb: '7.6', poster: '' },
+                { id: 'm35', title: 'Edge of Tomorrow', year: '2014', imdb: '7.9', poster: 'https://image.tmdb.org/t/p/w500/tpoVEYvm6qcXueZrQYJNRLXL88s.jpg' },
+                { id: 'm36', title: 'Home Alone', year: '1990', imdb: '7.7', poster: 'https://image.tmdb.org/t/p/w500/9wSbe4CwObACCQvaUVhWQyLR5Vz.jpg' },
+                { id: 'm37', title: 'Transformers', year: '2007', imdb: '7.0', poster: 'https://image.tmdb.org/t/p/w500/sR2xIEBQUoIVPGZOOfnMrpRcUCV.jpg' },
+                { id: 'm38', title: 'Stake Land', year: '2010', imdb: '6.5', poster: '' },
+                { id: 'm39', title: 'The Meg', year: '2018', imdb: '5.6', poster: '' },
+                { id: 'm40', title: 'Passengers', year: '2016', imdb: '7.0', poster: '' },
+                { id: 'm41', title: 'Valerian and the City of a Thousand Planets', year: '2017', imdb: '6.4', poster: '' },
+                { id: 'm42', title: 'The Notebook', year: '2004', imdb: '7.8', poster: 'https://image.tmdb.org/t/p/w500/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg' },
+                { id: 'm43', title: 'Alita: Battle Angel', year: '2019', imdb: '7.3', poster: 'https://image.tmdb.org/t/p/w500/xRWht48C2V8XNfzvPehyClOvDni.jpg' },
+                { id: 'm44', title: 'Flyboys', year: '2006', imdb: '6.5', poster: 'https://image.tmdb.org/t/p/w500/xezeqrrno6ytLyLrbTXRGUk4rdu.jpg' },
+                { id: 'm45', title: 'Divergent', year: '2014', imdb: '6.6', poster: 'https://image.tmdb.org/t/p/w500/aNh4Q3iuPKDMPi2SL7GgOpiLukX.jpg' },
+                { id: 'm46', title: 'Fast and Furious', year: '2001', imdb: '6.8', poster: 'https://image.tmdb.org/t/p/w500/gqY0ITBgT7A82poL9jv851qdnIb.jpg' },
+                { id: 'm47', title: 'Man of Steel', year: '2013', imdb: '7.0', poster: 'https://image.tmdb.org/t/p/w500/dksTL9NXc3GqPBRHYHcy1aIwjS.jpg' },
+                { id: 'm48', title: 'Mad Max: Fury Road', year: '2015', imdb: '8.1', poster: '' },
+                { id: 'm49', title: 'Ford v Ferrari', year: '2019', imdb: '8.1', poster: 'https://image.tmdb.org/t/p/w500/dR1Ju50iudrOh3YgfwkAU1g2HZe.jpg' },
+                { id: 'm50', title: 'Real Steel', year: '2011', imdb: '7.1', poster: 'https://image.tmdb.org/t/p/w500/4GIeI5K5YdDUkR3mNQBoScpSFEf.jpg' },
+                { id: 'm51', title: 'Ready Player One', year: '2018', imdb: '7.4', poster: 'https://image.tmdb.org/t/p/w500/pU1ULUq8D3iRxl1fdX2lZIzdHuI.jpg' },
+                { id: 'm52', title: 'Pacific Rim', year: '2013', imdb: '6.9', poster: 'https://image.tmdb.org/t/p/w500/8wo4eN8dWKaKlxhSvBz19uvj8gA.jpg' },
+                { id: 'm53', title: 'Bumblebee', year: '2018', imdb: '6.8', poster: 'https://image.tmdb.org/t/p/w500/fw02ONlDhrYjTSZV8XO6hhU3ds3.jpg' },
+                { id: 'm54', title: 'Zombieland', year: '2009', imdb: '7.6', poster: 'https://image.tmdb.org/t/p/w500/dUkAmAyPVqubSBNRjRqCgHggZcK.jpg' }
+            ],
+            marvel: MARVEL_39,
+            series: [
+                { id: 's1', title: 'Game of Thrones', year: '2011–2019', imdb: '9.2', poster: 'https://image.tmdb.org/t/p/w500/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg' },
+                { id: 's2', title: 'Breaking Bad', year: '2008–2013', imdb: '9.5', poster: 'https://image.tmdb.org/t/p/w500/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg' },
+                { id: 's3', title: 'All of Us Are Dead', year: '2022–', imdb: '7.5', poster: 'https://image.tmdb.org/t/p/w500/pTEFqAjLd5YTsMD6NSUxV6Dq7A6.jpg' },
+                { id: 's4', title: 'Teen Wolf', year: '2011–2017', imdb: '7.6', poster: '' },
+                { id: 's5', title: 'Cross Ange', year: '2014–2015', imdb: '7.1', poster: 'https://image.tmdb.org/t/p/w500/wUSu7WKW4KfNARFL0eEmdXdqbpn.jpg' },
+                { id: 's6', title: 'WandaVision', year: '2021', imdb: '7.9', poster: 'https://image.tmdb.org/t/p/w500/glKDfE6btIRcVB5zrjspRIs4r52.jpg' },
+                { id: 's7', title: 'Alice in Borderland', year: '2020–', imdb: '7.9', poster: '' },
+                { id: 's8', title: 'Stranger Things', year: '2016–', imdb: '8.6', poster: 'https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg' },
+                { id: 's9', title: 'The Last of Us', year: '2023–', imdb: '8.7', poster: '' },
+                { id: 's10', title: 'Dexter: New Blood', year: '2021–2022', imdb: '8.0', poster: 'https://image.tmdb.org/t/p/w500/9EBKgrFIsCFSV1RZKWhYUdbtGiv.jpg' },
+                { id: 's11', title: 'A Knight of the Seven Kingdoms', year: '2025–', imdb: '8.0', poster: 'https://image.tmdb.org/t/p/w500/k8yARbD9iYn2nRX2HvsopfKDN2r.jpg' },
+                { id: 's12', title: 'Dark', year: '2017–2020', imdb: '8.7', poster: 'https://image.tmdb.org/t/p/w500/7CFCzWIZZcnxHke3yAQiGPWXHwF.jpg' },
+                { id: 's13', title: 'House of the Dragon', year: '2022–', imdb: '8.4', poster: 'https://image.tmdb.org/t/p/w500/7QMsOTMUswlwxJP0rTTZfmz2tX2.jpg' },
+                { id: 's14', title: 'Akame ga Kill!', year: '2014', imdb: '7.7', poster: 'https://image.tmdb.org/t/p/w500/rMpvMbSlPbm5QYfFem9fx2Jnttq.jpg' },
+                { id: 's15', title: 'Prison Break', year: '2005–2017', imdb: '8.3', poster: 'https://image.tmdb.org/t/p/w500/5E1BhkCgjLBlqx557Z5yzcN0i88.jpg' },
+                { id: 's16', title: 'Chernobyl', year: '2019', imdb: '9.3', poster: 'https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg' },
+                { id: 's17', title: 'Lost', year: '2004–2010', imdb: '8.3', poster: '' },
+                { id: 's18', title: 'From', year: '2022–', imdb: '7.7', poster: 'https://image.tmdb.org/t/p/w500/pnrv8tfOcWxu4CrB8N7xK0jYJsR.jpg' },
+                { id: 's19', title: 'Vikings', year: '2013–2020', imdb: '8.5', poster: 'https://image.tmdb.org/t/p/w500/bQLrHIRNEkE3PdIWQrZHynQZazu.jpg' },
+                { id: 's20', title: 'La Casa de Papel', year: '2017–2021', imdb: '8.2', poster: 'https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg' },
+                { id: 's21', title: 'Silo', year: '2023–', imdb: '8.1', poster: '' }
+            ],
+            watchlist: [
+                { id: 'w1', title: 'Ant-Man and the Wasp: Quantumania', year: '2023', imdb: '6.1', poster: 'https://image.tmdb.org/t/p/w500/qnqGbB22YJ7dSs4o6M7exTpNxPz.jpg' },
+                { id: 'w2', title: 'Guardians of the Galaxy Vol. 3', year: '2023', imdb: '7.9', poster: 'https://image.tmdb.org/t/p/w500/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg' },
+                { id: 'w3', title: 'Captain America: Brave New World', year: '2025', imdb: '6.1', poster: 'https://image.tmdb.org/t/p/w500/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg' },
+                { id: 'w4', title: 'Avengers: Doomsday', year: '2026', imdb: 'TBA', poster: 'https://passport-go.everyday.in.th/m/stth/2026/01/84d256eabe93f184c249265ed6a5625cd2c39e9a.jpg?format=webp' }
+            ]
+        };
+
+        // ===== LOAD / MIGRATE DATA =====
+        let appData = loadData();
+
+        function normalizeItem(item) {
+            return {
+                id: item.id,
+                title: item.title || '',
+                poster: item.poster || '',
+                year: item.year !== undefined ? String(item.year) : '',
+                imdb: item.imdb !== undefined ? String(item.imdb) : '',
+                note: item.note || ''
+            };
+        }
+
+        function loadData() {
+            let data = null;
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) data = JSON.parse(saved);
+            } catch (e) {
+                console.warn('فشل تحميل البيانات:', e);
+            }
+
+            if (!data) {
+                localStorage.setItem(VERSION_KEY, DATA_VERSION);
+                const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                ['movies','marvel','series','watchlist'].forEach(k => fresh[k] = fresh[k].map(normalizeItem));
+                return fresh;
+            }
+
+            if (localStorage.getItem(VERSION_KEY) !== DATA_VERSION) {
+                // خريطة مرجعية لكل العناصر حسب id أو العنوان
+                const refById = {};
+                const refByTitle = {};
+                ['movies','marvel','series','watchlist'].forEach(k => {
+                    (DEFAULT_DATA[k] || []).forEach(it => {
+                        refById[it.id] = it;
+                        refByTitle[it.title.toLowerCase()] = it;
+                    });
+                });
+
+                ['movies','series','watchlist'].forEach(k => {
+                    if (Array.isArray(data[k])) {
+                        data[k] = data[k].map(it => {
+                            const ref = refById[it.id] || refByTitle[(it.title || '').toLowerCase()];
+                            return normalizeItem({
+                                ...it,
+                                year: (it.year !== undefined && it.year !== '') ? it.year : (ref ? ref.year : ''),
+                                imdb: (it.imdb !== undefined && it.imdb !== '') ? it.imdb : (ref ? ref.imdb : ''),
+                                note: it.note || ''
+                            });
+                        });
+                    }
+                });
+
+                // قسم مارفل يضبط دائماً على 39 فيلم الجديد
+                data.marvel = MARVEL_39.map(normalizeItem);
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                localStorage.setItem(VERSION_KEY, DATA_VERSION);
+            } else {
+                ['movies','marvel','series','watchlist'].forEach(k => {
+                    if (Array.isArray(data[k])) data[k] = data[k].map(normalizeItem);
+                });
+            }
+            return data;
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                console.warn('فشل حفظ البيانات:', e);
+            }
+        }
+
+        // ===== APPLY LANGUAGE =====
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'en') ? 'ltr' : 'rtl';
+            document.title = t('appTitle');
+            finishDrag();
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key] !== undefined) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            const noteText = document.getElementById('noteText');
+            if (noteText) noteText.placeholder = t('notePlaceholder');
+
+            const modalOverlay = document.getElementById('modalOverlay');
+            if (modalOverlay.classList.contains('active')) {
+                const editId = document.getElementById('editId').value;
+                document.getElementById('modalTitle').innerHTML = `<i class="fa-solid ${editId ? 'fa-pen' : 'fa-plus'}"></i> ${t(editId ? 'modalEditTitle' : 'modalAddTitle')}`;
+            }
+
+            document.getElementById('langSelect').value = lang;
+            renderAll();
+            localStorage.setItem('cineWatchlistLang', lang);
+        }
+
+        document.getElementById('langSelect').addEventListener('change', (e) => {
+            applyLanguage(e.target.value);
+        });
+
+        // ===== TABS =====
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                finishDrag(true);
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const sectionId = tab.dataset.section;
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(`section-${sectionId}`).classList.add('active');
+            });
+        });
+
+        // ===== COUNTS =====
+        function updateCounts() {
+            ['movies', 'marvel', 'series', 'watchlist'].forEach(key => {
+                const count = (appData[key] || []).length;
+                const sectionCount = document.getElementById(`count-${key}`);
+                if (sectionCount) sectionCount.textContent = count;
+                const tabCount = document.getElementById(`tab-count-${key}`);
+                if (tabCount) tabCount.textContent = count;
+            });
+        }
+
+        // ===== RENDER SECTION =====
+        function renderSection(sectionKey) {
+            const grid = document.getElementById(`grid-${sectionKey}`);
+            const items = appData[sectionKey] || [];
+            
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <p>${t('emptyTitle')}</p>
+                        <p style="font-size: 0.8rem; opacity: 0.7;">${t('emptySubtitle')}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = items.map(item => {
+                const hasYear = item.year && item.year.trim() !== '';
+                const hasImdb = item.imdb && item.imdb.trim() !== '';
+                const hasNote = item.note && item.note.trim() !== '';
+                return `
+                <div class="card" data-id="${item.id}" data-section="${sectionKey}">
+                    <div class="card-poster-wrap">
+                        ${item.poster 
+                            ? `<img class="card-poster" src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
+                            : ''
+                        }
+                        <div class="card-poster-placeholder" style="display: ${item.poster ? 'none' : 'flex'};">
+                            <i class="fa-solid fa-film"></i>
+                            <span>${t('noPoster')}</span>
+                        </div>
+                        ${hasYear ? `<span class="badge-year">${escapeHtml(item.year)}</span>` : ''}
+                        ${hasImdb ? `<span class="badge-imdb"><i class="fa-brands fa-imdb"></i> ${escapeHtml(item.imdb)}</span>` : ''}
+                        ${hasNote ? `<span class="badge-note" title="${escapeHtml(item.note)}"><i class="fa-solid fa-note-sticky"></i></span>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">${escapeHtml(item.title)}</div>
+                        ${hasNote ? `<div class="card-note-preview"><i class="fa-solid fa-note-sticky"></i> ${escapeHtml(item.note)}</div>` : ''}
+                        <div class="card-actions">
+                            <button onpointerdown="event.stopPropagation()" onclick="editItem('${sectionKey}', '${item.id}')">
+                                <i class="fa-solid fa-pen"></i> ${t('edit')}
+                            </button>
+                            <button onpointerdown="event.stopPropagation()" class="delete-btn" onclick="deleteItem('${sectionKey}', '${item.id}')">
+                                <i class="fa-solid fa-trash"></i> ${t('delete')}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text == null ? '' : String(text);
+            return div.innerHTML;
+        }
+
+        function renderAll() {
+            ['movies', 'marvel', 'series', 'watchlist'].forEach(renderSection);
+            updateCounts();
+        }
+
+        // ===== DRAG / REORDER + SINGLE TAP NOTE =====
+        const dragToolbar = document.getElementById('dragToolbar');
+        let pressTimer = null;
+        let lastTouchTime = 0;
+        let dragState = {
+            active: false,
+            selectedCard: null,
+            sectionKey: null,
+            startX: 0,
+            startY: 0,
+            moved: false,
+            longPressTriggered: false,
+            tapCard: null,
+            pointerId: null
+        };
+
+        function getCardFromEvent(e) {
+            const target = e.touches ? e.touches[0].target : e.target;
+            if (!target || target.closest('button') || target.closest('.drag-toolbar')) return null;
+            return target.closest('.card');
+        }
+
+        function isModalOpen() {
+            return document.getElementById('modalOverlay').classList.contains('active') ||
+                   document.getElementById('noteModalOverlay').classList.contains('active');
+        }
+
+        function startPress(e) {
+            if (e.type === 'mousedown' && Date.now() - lastTouchTime < 700) return;
+            if (isModalOpen()) return;
+
+            const card = getCardFromEvent(e);
+            if (!card) return;
+
+            clearSelectedCard();
+
+            const pt = e.touches ? e.touches[0] : e;
+            dragState.startX = pt.clientX;
+            dragState.startY = pt.clientY;
+            dragState.longPressTriggered = false;
+            dragState.moved = false;
+            dragState.tapCard = card;
+
+            pressTimer = setTimeout(() => {
+                activateDrag(card);
+            }, 420);
+        }
+
+        function activateDrag(card) {
+            if (!card || !card.isConnected) return;
+            dragState.longPressTriggered = true;
+            dragState.active = true;
+            dragState.selectedCard = card;
+            dragState.sectionKey = card.dataset.section;
+            dragState.tapCard = null;
+
+            if (navigator.vibrate) navigator.vibrate(35);
+
+            card.classList.add('dragging');
+            card.style.pointerEvents = 'none';
+            dragToolbar.classList.add('active');
+        }
+
+        function movePress(e) {
+            const pt = e.touches ? e.touches[0] : e;
+
+            if (!dragState.active && pressTimer) {
+                const dx = Math.abs(pt.clientX - dragState.startX);
+                const dy = Math.abs(pt.clientY - dragState.startY);
+                if (dx > 12 || dy > 12) {
+                    clearTimeout(pressTimer);
+                    pressTimer = null;
+                    dragState.moved = true;
+                    dragState.tapCard = null;
+                }
+                return;
+            }
+
+            if (!dragState.active || !dragState.selectedCard) return;
+
+            if (e.cancelable) e.preventDefault();
+            dragState.moved = true;
+
+            const el = document.elementFromPoint(pt.clientX, pt.clientY);
+            if (!el) return;
+            const targetCard = el.closest('.card');
+            if (!targetCard || targetCard === dragState.selectedCard) return;
+            if (targetCard.dataset.section !== dragState.sectionKey) return;
+
+            reorderToCard(dragState.selectedCard, targetCard);
+        }
+
+        function reorderToCard(draggedCard, targetCard) {
+            const parent = draggedCard.parentElement;
+            const cards = Array.from(parent.querySelectorAll('.card'));
+            const fromIdx = cards.indexOf(draggedCard);
+            const toIdx = cards.indexOf(targetCard);
+            if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return;
+
+            const arr = appData[dragState.sectionKey];
+            const draggedItemIdx = arr.findIndex(i => i.id === draggedCard.dataset.id);
+            const targetItemIdx = arr.findIndex(i => i.id === targetCard.dataset.id);
+            if (draggedItemIdx === -1 || targetItemIdx === -1) return;
+
+            const [movedItem] = arr.splice(draggedItemIdx, 1);
+            arr.splice(targetItemIdx, 0, movedItem);
+
+            if (fromIdx < toIdx) {
+                targetCard.after(draggedCard);
+            } else {
+                targetCard.before(draggedCard);
+            }
+            saveData();
+        }
+
+        function endPress(e) {
+            if (e.type === 'mouseup' && Date.now() - lastTouchTime < 700) return;
+            if (e.type === 'touchend') lastTouchTime = Date.now();
+
+            const hadTimer = !!pressTimer;
+            if (pressTimer) {
+                clearTimeout(pressTimer);
+                pressTimer = null;
+            }
+
+            if (!dragState.active) {
+                // إذا كان ضغطة قصيرة ولم يتحرك ولم يتفعل السحب المطول -> افتح الملاحظة
+                if (hadTimer && !dragState.longPressTriggered && !dragState.moved && dragState.tapCard) {
+                    const card = dragState.tapCard;
+                    dragState.tapCard = null;
+                    if (card && card.isConnected && !isModalOpen()) {
+                        openNoteModal(card.dataset.section, card.dataset.id);
+                    }
+                }
+                dragState.tapCard = null;
+                return;
+            }
+
+            if (dragState.selectedCard) {
+                dragState.selectedCard.classList.remove('dragging');
+                dragState.selectedCard.style.pointerEvents = '';
+            }
+
+            dragState.active = false;
+
+            if (dragState.moved) {
+                finishDrag();
+            } else {
+                if (dragState.selectedCard) {
+                    dragState.selectedCard.classList.add('selected-reorder');
+                }
+            }
+        }
+
+        function moveDragged(position) {
+            const card = dragState.selectedCard;
+            if (!card || !dragState.sectionKey) return;
+
+            const arr = appData[dragState.sectionKey];
+            const idx = arr.findIndex(i => i.id === card.dataset.id);
+            if (idx === -1) return;
+
+            const [moved] = arr.splice(idx, 1);
+            const parent = card.parentElement;
+
+            if (position === 'top') {
+                arr.unshift(moved);
+                parent.prepend(card);
+            } else if (position === 'bottom') {
+                arr.push(moved);
+                parent.append(card);
+            }
+
+            if (navigator.vibrate) navigator.vibrate(25);
+            saveData();
+            finishDrag();
+        }
+
+        function clearSelectedCard() {
+            if (dragState.selectedCard) {
+                dragState.selectedCard.classList.remove('dragging', 'selected-reorder');
+                dragState.selectedCard.style.pointerEvents = '';
+            }
+            dragState.active = false;
+            dragState.selectedCard = null;
+            dragState.sectionKey = null;
+            dragToolbar.classList.remove('active');
+        }
+
+        function finishDrag(silent) {
+            if (pressTimer) {
+                clearTimeout(pressTimer);
+                pressTimer = null;
+            }
+            if (dragState.selectedCard) {
+                dragState.selectedCard.classList.remove('dragging', 'selected-reorder');
+                dragState.selectedCard.style.pointerEvents = '';
+            }
+            dragState.active = false;
+            dragState.selectedCard = null;
+            dragState.sectionKey = null;
+            dragState.tapCard = null;
+            dragToolbar.classList.remove('active');
+        }
+
+        document.addEventListener('touchstart', startPress, { passive: true });
+        document.addEventListener('touchmove', movePress, { passive: false });
+        document.addEventListener('touchend', endPress);
+        document.addEventListener('touchcancel', () => {
+            if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+            dragState.tapCard = null;
+            if (dragState.active) finishDrag();
+        });
+
+        document.addEventListener('mousedown', startPress);
+        document.addEventListener('mousemove', movePress);
+        document.addEventListener('mouseup', endPress);
+
+        document.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.card') || e.target.closest('.drag-toolbar')) return;
+            if (dragState.selectedCard) finishDrag();
+        });
+
+        // ===== NOTE MODAL =====
+        let activeNoteSection = null;
+        let activeNoteId = null;
+
+        function openNoteModal(sectionKey, id) {
+            const item = (appData[sectionKey] || []).find(i => i.id === id);
+            if (!item) return;
+
+            activeNoteSection = sectionKey;
+            activeNoteId = id;
+
+            document.getElementById('noteModalTitle').textContent = item.title;
+
+            const posterEl = document.getElementById('noteModalPoster');
+            if (item.poster) {
+                posterEl.src = item.poster;
+                posterEl.style.display = 'block';
+            } else {
+                posterEl.style.display = 'none';
+            }
+
+            const metaParts = [];
+            if (item.year) metaParts.push(`<span><i class="fa-regular fa-calendar"></i> ${escapeHtml(item.year)}</span>`);
+            if (item.imdb) metaParts.push(`<span class="meta-imdb"><i class="fa-brands fa-imdb"></i> IMDb ${escapeHtml(item.imdb)}</span>`);
+            document.getElementById('noteModalMeta').innerHTML = metaParts.join('');
+
+            document.getElementById('noteText').value = item.note || '';
+
+            document.getElementById('noteModalOverlay').classList.add('active');
+            setTimeout(() => document.getElementById('noteText').focus(), 100);
+        }
+
+        function closeNoteModal() {
+            document.getElementById('noteModalOverlay').classList.remove('active');
+            activeNoteSection = null;
+            activeNoteId = null;
+        }
+
+        function saveNote() {
+            if (!activeNoteSection || !activeNoteId) return;
+            const item = (appData[activeNoteSection] || []).find(i => i.id === activeNoteId);
+            if (!item) return;
+            item.note = document.getElementById('noteText').value.trim();
+            saveData();
+            renderAll();
+            closeNoteModal();
+        }
+
+        function clearNoteText() {
+            document.getElementById('noteText').value = '';
+        }
+
+        function appendQuickNote(type) {
+            const ta = document.getElementById('noteText');
+            const d = new Date();
+            const today = `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+            let prefix = '';
+            if (type === 'today') prefix = currentLang === 'ar' ? `شوهد بتاريخ ${today}` : (currentLang === 'ku' ? `بینراوە لە ${today}` : `Watched on ${today}`);
+            else if (type === 'watched') prefix = currentLang === 'ar' ? 'تمت المشاهدة' : (currentLang === 'ku' ? 'بینراوە' : 'Watched');
+            else if (type === 'where') prefix = currentLang === 'ar' ? 'المكان: ' : (currentLang === 'ku' ? 'شوێن: ' : 'Where: ');
+
+            const cur = ta.value.trim();
+            ta.value = cur ? `${cur}\n${prefix}` : prefix;
+            ta.focus();
+        }
+
+        document.getElementById('noteModalOverlay').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeNoteModal();
+        });
+
+        // ===== MODAL & CRUD =====
+        function openModal(sectionKey) {
+            finishDrag();
+            const modal = document.getElementById('modalOverlay');
+            const title = document.getElementById('modalTitle');
+            const sectionSelect = document.getElementById('itemSection');
+            
+            document.getElementById('editId').value = '';
+            document.getElementById('editSection').value = sectionKey;
+            document.getElementById('itemTitle').value = '';
+            document.getElementById('itemPoster').value = '';
+            document.getElementById('itemYear').value = '';
+            document.getElementById('itemImdb').value = '';
+            
+            title.innerHTML = `<i class="fa-solid fa-plus"></i> ${t('modalAddTitle')}`;
+            sectionSelect.value = sectionKey;
+            sectionSelect.disabled = false;
+            
+            modal.classList.add('active');
+            setTimeout(() => document.getElementById('itemTitle').focus(), 100);
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        document.getElementById('itemForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const editId = document.getElementById('editId').value;
+            const editSection = document.getElementById('editSection').value;
+            const title = document.getElementById('itemTitle').value.trim();
+            const poster = document.getElementById('itemPoster').value.trim();
+            const year = document.getElementById('itemYear').value.trim();
+            const imdb = document.getElementById('itemImdb').value.trim();
+            const sectionKey = document.getElementById('itemSection').value;
+            
+            if (!title) {
+                alert(t('alertTitle'));
+                return;
+            }
+
+            const existing = editId ? (appData[editSection] || []).find(i => i.id === editId) : null;
+
+            const newItem = normalizeItem({
+                id: editId || 'item_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+                title: title,
+                poster: poster || '',
+                year: year,
+                imdb: imdb,
+                note: existing ? (existing.note || '') : ''
+            });
+
+            if (editId) {
+                if (editSection !== sectionKey) {
+                    appData[editSection] = appData[editSection].filter(i => i.id !== editId);
+                    appData[sectionKey].push(newItem);
+                } else {
+                    const index = appData[sectionKey].findIndex(i => i.id === editId);
+                    if (index !== -1) appData[sectionKey][index] = newItem;
+                }
+            } else {
+                appData[sectionKey].push(newItem);
+            }
+
+            saveData();
+            renderAll();
+            closeModal();
+            
+            document.querySelector(`.nav-tab[data-section="${sectionKey}"]`).click();
+        });
+
+        function editItem(sectionKey, id) {
+            const item = appData[sectionKey].find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('editId').value = id;
+            document.getElementById('editSection').value = sectionKey;
+            document.getElementById('itemTitle').value = item.title;
+            document.getElementById('itemPoster').value = item.poster || '';
+            document.getElementById('itemYear').value = item.year || '';
+            document.getElementById('itemImdb').value = item.imdb || '';
+            document.getElementById('itemSection').value = sectionKey;
+            
+            document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-pen"></i> ${t('modalEditTitle')}`;
+            document.getElementById('itemSection').disabled = false;
+            
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function deleteItem(sectionKey, id) {
+            const item = appData[sectionKey].find(i => i.id === id);
+            if (!item) return;
+            
+            if (confirm(`${t('confirmDeletePrefix')} "${item.title}"?`)) {
+                appData[sectionKey] = appData[sectionKey].filter(i => i.id !== id);
+                saveData();
+                renderAll();
+            }
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeNoteModal();
+                finishDrag();
+            }
+        });
+
+        // ===== INIT =====
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>
