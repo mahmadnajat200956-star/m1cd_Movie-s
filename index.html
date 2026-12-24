@@ -53,11 +53,7 @@
             margin-bottom: 8px;
         }
 
-        .social-links {
-            display: flex;
-            gap: 14px;
-            align-items: center;
-        }
+        .social-links { display: flex; gap: 14px; align-items: center; }
 
         .social-links a {
             color: var(--text-secondary);
@@ -66,10 +62,7 @@
             text-decoration: none;
         }
 
-        .social-links a:hover {
-            color: var(--accent-blue);
-            transform: translateY(-2px);
-        }
+        .social-links a:hover { color: var(--accent-blue); transform: translateY(-2px); }
 
         .lang-selector {
             display: flex;
@@ -81,10 +74,7 @@
             border-radius: 30px;
         }
 
-        .lang-selector i {
-            color: var(--accent-blue);
-            font-size: 0.9rem;
-        }
+        .lang-selector i { color: var(--accent-blue); font-size: 0.9rem; }
 
         .lang-selector select {
             background: transparent;
@@ -97,10 +87,7 @@
             outline: none;
         }
 
-        .lang-selector select option {
-            background: var(--bg-card);
-            color: var(--text-primary);
-        }
+        .lang-selector select option { background: var(--bg-card); color: var(--text-primary); }
 
         /* ===== HEADER ===== */
         .app-header { text-align: center; padding: 12px 15px 15px; }
@@ -169,10 +156,7 @@
             box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
         }
 
-        .nav-tab.active .tab-count {
-            background: rgba(255, 255, 255, 0.25);
-            color: white;
-        }
+        .nav-tab.active .tab-count { background: rgba(255, 255, 255, 0.25); color: white; }
 
         /* ===== MAIN CONTENT ===== */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
@@ -206,10 +190,7 @@
             margin: 0;
         }
 
-        .section-header h2 i {
-            color: var(--accent-blue);
-            font-size: 1.2rem;
-        }
+        .section-header h2 i { color: var(--accent-blue); font-size: 1.2rem; }
 
         .section-count {
             background: var(--accent-gradient);
@@ -224,11 +205,7 @@
         }
 
         /* ===== ADD BUTTON ===== */
-        .add-btn-wrapper {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 18px;
-        }
+        .add-btn-wrapper { display: flex; justify-content: center; margin-bottom: 18px; }
 
         .add-btn {
             background: var(--accent-gradient);
@@ -247,17 +224,10 @@
             box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
         }
 
-        .add-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 28px rgba(59, 130, 246, 0.5);
-        }
+        .add-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(59, 130, 246, 0.5); }
 
         /* ===== CARDS GRID ===== */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
-        }
+        .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
         .card {
             background: var(--bg-card);
@@ -279,10 +249,7 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-        .card:hover {
-            border-color: var(--accent-blue);
-            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
-        }
+        .card:hover { border-color: var(--accent-blue); box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2); }
 
         .card.dragging {
             transform: scale(1.06) !important;
@@ -299,7 +266,6 @@
             transform: scale(1.03);
         }
 
-        /* غلاف + شارات فوقه */
         .card-poster-wrap {
             position: relative;
             width: 100%;
@@ -419,10 +385,7 @@
             gap: 4px;
         }
 
-        .card-actions {
-            display: flex;
-            gap: 5px;
-        }
+        .card-actions { display: flex; gap: 5px; }
 
         .card-actions button {
             flex: 1;
@@ -489,9 +452,7 @@
             overflow-x: auto;
         }
 
-        .drag-toolbar.active {
-            transform: translateX(-50%) translateY(0);
-        }
+        .drag-toolbar.active { transform: translateX(-50%) translateY(0); }
 
         .drag-toolbar .drag-hint {
             font-size: 0.8rem;
@@ -519,17 +480,11 @@
         }
 
         .drag-toolbar button:hover,
-        .drag-toolbar button:active {
-            background: var(--accent-gradient);
-            border-color: transparent;
-        }
+        .drag-toolbar button:active { background: var(--accent-gradient); border-color: transparent; }
 
-        .drag-toolbar button.done-btn {
-            background: var(--accent-gradient);
-            border: none;
-        }
+        .drag-toolbar button.done-btn { background: var(--accent-gradient); border: none; }
 
-        /* ===== MODALS (عام) ===== */
+        /* ===== MODALS ===== */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -553,6 +508,8 @@
             padding: 22px;
             box-shadow: var(--shadow);
             animation: modalAppear 0.3s ease;
+            max-height: 92vh;
+            overflow-y: auto;
         }
 
         @keyframes modalAppear {
@@ -602,12 +559,76 @@
             border-color: var(--accent-blue);
         }
 
-        .form-row {
+        .form-row { display: flex; gap: 10px; }
+        .form-row .form-group { flex: 1; }
+
+        /* ===== صندوق سحب وإفلات الصورة ===== */
+        .poster-dropzone {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            min-height: 130px;
             display: flex;
-            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.02);
+            overflow: hidden;
+            text-align: center;
         }
 
-        .form-row .form-group { flex: 1; }
+        .poster-dropzone.dragover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        .poster-dropzone .dropzone-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .poster-dropzone .dropzone-empty i {
+            font-size: 1.7rem;
+            color: var(--accent-blue);
+            opacity: 0.85;
+        }
+
+        .poster-dropzone .dropzone-preview {
+            max-height: 160px;
+            max-width: 100%;
+            border-radius: 8px;
+            object-fit: contain;
+            display: none;
+        }
+
+        .dz-remove {
+            position: absolute;
+            top: 6px;
+            inset-inline-end: 6px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(239, 68, 68, 0.92);
+            color: #fff;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            z-index: 2;
+        }
+
+        .dz-remove:hover { background: #dc2626; }
 
         .modal-actions { display: flex; gap: 8px; margin-top: 18px; }
 
@@ -630,7 +651,7 @@
 
         .btn-save { background: var(--accent-gradient); color: white; }
 
-        /* ===== نافذة الملاحظة (Note Modal) ===== */
+        /* ===== NOTE MODAL ===== */
         .note-modal-header {
             display: flex;
             gap: 12px;
@@ -663,10 +684,7 @@
             color: var(--text-secondary);
         }
 
-        .note-modal-meta .meta-imdb {
-            color: var(--imdb-gold);
-            font-weight: 700;
-        }
+        .note-modal-meta .meta-imdb { color: var(--imdb-gold); font-weight: 700; }
 
         .quick-note-btns {
             display: flex;
@@ -687,10 +705,7 @@
             cursor: pointer;
         }
 
-        .quick-note-btns button:hover {
-            background: rgba(59, 130, 246, 0.25);
-            color: white;
-        }
+        .quick-note-btns button:hover { background: rgba(59, 130, 246, 0.25); color: white; }
 
         .note-clear-btn {
             background: transparent !important;
@@ -710,16 +725,8 @@
             .app-header h1 { font-size: 1.45rem; }
             .app-header p { font-size: 0.78rem; }
 
-            .nav-tab {
-                padding: 7px 12px;
-                font-size: 0.78rem;
-                gap: 4px;
-            }
-            .nav-tab .tab-count {
-                padding: 1px 5px;
-                font-size: 0.65rem;
-                min-width: 18px;
-            }
+            .nav-tab { padding: 7px 12px; font-size: 0.78rem; gap: 4px; }
+            .nav-tab .tab-count { padding: 1px 5px; font-size: 0.65rem; min-width: 18px; }
 
             .container { padding: 0 8px; }
 
@@ -729,45 +736,23 @@
 
             .add-btn { padding: 8px 18px; font-size: 0.82rem; }
 
-            .cards-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 8px;
-            }
+            .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 
             .card-body { padding: 6px; }
 
-            .card-title {
-                font-size: 0.7rem;
-                margin-bottom: 4px;
-                line-height: 1.25;
-            }
+            .card-title { font-size: 0.7rem; margin-bottom: 4px; line-height: 1.25; }
 
-            .card-note-preview {
-                font-size: 0.58rem;
-                padding: 2px 4px;
-                margin-bottom: 5px;
-            }
+            .card-note-preview { font-size: 0.58rem; padding: 2px 4px; margin-bottom: 5px; }
 
             .badge-year,
-            .badge-imdb {
-                font-size: 0.55rem;
-                padding: 1px 4px;
-                top: 4px;
-            }
+            .badge-imdb { font-size: 0.55rem; padding: 1px 4px; top: 4px; }
             .badge-year { inset-inline-start: 4px; }
             .badge-imdb { inset-inline-end: 4px; }
             .badge-note { width: 18px; height: 18px; font-size: 0.55rem; bottom: 4px; inset-inline-end: 4px; }
 
-            .card-actions {
-                flex-direction: column;
-                gap: 4px;
-            }
+            .card-actions { flex-direction: column; gap: 4px; }
 
-            .card-actions button {
-                padding: 4px 0;
-                font-size: 0.65rem;
-                gap: 3px;
-            }
+            .card-actions button { padding: 4px 0; font-size: 0.65rem; gap: 3px; }
 
             .drag-toolbar .drag-hint { display: none; }
         }
@@ -895,9 +880,26 @@
                     <label for="itemTitle"><span data-i18n="labelName"></span> <span style="color: #ef4444;">*</span></label>
                     <input type="text" id="itemTitle" required>
                 </div>
-                
+
+                <!-- صندوق الصورة (سحب وإفلات أو اختيار من المعرض) -->
                 <div class="form-group">
-                    <label for="itemPoster"><span data-i18n="labelPoster"></span></label>
+                    <label><span data-i18n="labelPoster"></span></label>
+                    <div class="poster-dropzone" id="posterDropzone">
+                        <input type="file" id="posterFileInput" accept="image/*" style="display:none;">
+                        <div class="dropzone-empty" id="dropzoneEmpty">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span data-i18n="dropzoneHint"></span>
+                        </div>
+                        <img id="dropzonePreview" class="dropzone-preview" alt="preview">
+                        <button type="button" id="removeUploadedPoster" class="dz-remove" title="Remove">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- رابط الغلاف بالأسفل -->
+                <div class="form-group">
+                    <label for="itemPoster"><span data-i18n="labelPosterUrl"></span></label>
                     <input type="url" id="itemPoster" placeholder="https://example.com/poster.jpg">
                 </div>
 
@@ -930,7 +932,7 @@
         </div>
     </div>
 
-    <!-- NOTE MODAL (الملاحظة بالضغطة الواحدة) -->
+    <!-- NOTE MODAL -->
     <div class="modal-overlay" id="noteModalOverlay">
         <div class="modal">
             <div class="note-modal-header">
@@ -983,7 +985,13 @@
                 modalAddTitle: 'إضافة عمل جديد',
                 modalEditTitle: 'تعديل العمل',
                 labelName: 'الاسم',
-                labelPoster: 'رابط الغلاف (URL)',
+                labelPoster: 'الغلاف (صورة من المعرض)',
+                labelPosterUrl: 'أو رابط الغلاف (URL)',
+                dropzoneHint: 'اسحب الصورة هنا أو اضغط للاختيار من المعرض',
+                uploadedFromGallery: 'صورة مرفوعة من المعرض',
+                notImage: 'الرجاء اختيار ملف صورة',
+                imageError: 'تعذر قراءة الصورة',
+                storageFull: 'مساحة التخزين ممتلئة! جرب صورة أصغر أو استخدم رابط',
                 labelYear: 'سنة النزول',
                 labelImdb: 'تقييم IMDb',
                 labelSection: 'القسم',
@@ -1003,7 +1011,7 @@
                 alertTitle: 'الرجاء إدخال اسم العمل الفني',
                 noPoster: 'لا يوجد غلاف',
                 noteLabel: 'ملاحظاتك (تاريخ المشاهدة، المكان، رأيك...)',
-                notePlaceholder: 'مثلاً: شاهدته يوم 2025/01/10 على Netflix مع الأصدقاد...',
+                notePlaceholder: 'مثلاً: شاهدته يوم 2025/01/10 على Netflix...',
                 saveNote: 'حفظ الملاحظة',
                 quickToday: '📅 شاهدته اليوم',
                 quickWatched: '✅ تمت المشاهدة',
@@ -1030,7 +1038,13 @@
                 modalAddTitle: 'Add New Item',
                 modalEditTitle: 'Edit Item',
                 labelName: 'Name',
-                labelPoster: 'Poster URL',
+                labelPoster: 'Poster (from gallery)',
+                labelPosterUrl: 'Or Poster URL',
+                dropzoneHint: 'Drop image here or click to choose from gallery',
+                uploadedFromGallery: 'Uploaded from gallery',
+                notImage: 'Please choose an image file',
+                imageError: 'Could not read image',
+                storageFull: 'Storage is full! Try a smaller image or use a URL',
                 labelYear: 'Release Year',
                 labelImdb: 'IMDb Rating',
                 labelSection: 'Section',
@@ -1077,7 +1091,13 @@
                 modalAddTitle: 'زیادکردنی بەرهەمی نوێ',
                 modalEditTitle: 'دەستکاری بەرهەم',
                 labelName: 'ناو',
-                labelPoster: 'لینکی بەرگ (URL)',
+                labelPoster: 'بەرگ (وێنە لە گەلەری)',
+                labelPosterUrl: 'یان لینکی بەرگ (URL)',
+                dropzoneHint: 'وێنە ڕابکێشە بۆ ئێرە یان کلیک بکە بۆ هەڵبژاردن لە گەلەری',
+                uploadedFromGallery: 'وێنەی هەڵبژێردراو لە گەلەری',
+                notImage: 'تکایە فایلێکی وێنە هەڵبژێرە',
+                imageError: 'نەتوانرا وێنە بخوێندرێتەوە',
+                storageFull: 'بیرگە پڕە! وێنەیەکی بچووکتر تاقیبکەرەوە یان لینک بەکاربهێنە',
                 labelYear: 'ساڵی دەرچوون',
                 labelImdb: 'هەڵسەنگاندنی IMDb',
                 labelSection: 'بەش',
@@ -1279,7 +1299,6 @@
             }
 
             if (localStorage.getItem(VERSION_KEY) !== DATA_VERSION) {
-                // خريطة مرجعية لكل العناصر حسب id أو العنوان
                 const refById = {};
                 const refByTitle = {};
                 ['movies','marvel','series','watchlist'].forEach(k => {
@@ -1303,7 +1322,6 @@
                     }
                 });
 
-                // قسم مارفل يضبط دائماً على 39 فيلم الجديد
                 data.marvel = MARVEL_39.map(normalizeItem);
 
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -1321,6 +1339,9 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
             } catch (e) {
                 console.warn('فشل حفظ البيانات:', e);
+                if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+                    alert(t('storageFull'));
+                }
             }
         }
 
@@ -1346,6 +1367,7 @@
             if (modalOverlay.classList.contains('active')) {
                 const editId = document.getElementById('editId').value;
                 document.getElementById('modalTitle').innerHTML = `<i class="fa-solid ${editId ? 'fa-pen' : 'fa-plus'}"></i> ${t(editId ? 'modalEditTitle' : 'modalAddTitle')}`;
+                setModalPoster(modalPosterValue);
             }
 
             document.getElementById('langSelect').value = lang;
@@ -1570,7 +1592,6 @@
             }
 
             if (!dragState.active) {
-                // إذا كان ضغطة قصيرة ولم يتحرك ولم يتفعل السحب المطول -> افتح الملاحظة
                 if (hadTimer && !dragState.longPressTriggered && !dragState.moved && dragState.tapCard) {
                     const card = dragState.tapCard;
                     dragState.tapCard = null;
@@ -1737,6 +1758,156 @@
             if (e.target === e.currentTarget) closeNoteModal();
         });
 
+        // ===== POSTER UPLOAD / DROPZONE =====
+        let modalPosterValue = '';
+
+        function renderPosterUI() {
+            const preview = document.getElementById('dropzonePreview');
+            const empty = document.getElementById('dropzoneEmpty');
+            const removeBtn = document.getElementById('removeUploadedPoster');
+            if (!preview || !empty || !removeBtn) return;
+
+            if (modalPosterValue) {
+                preview.src = modalPosterValue;
+                preview.style.display = 'block';
+                empty.style.display = 'none';
+                removeBtn.style.display = 'flex';
+            } else {
+                preview.style.display = 'none';
+                preview.removeAttribute('src');
+                empty.style.display = 'flex';
+                removeBtn.style.display = 'none';
+            }
+        }
+
+        function setModalPoster(val) {
+            modalPosterValue = val || '';
+            const urlInput = document.getElementById('itemPoster');
+            if (modalPosterValue && modalPosterValue.startsWith('data:')) {
+                urlInput.value = '';
+                urlInput.placeholder = t('uploadedFromGallery');
+            } else {
+                urlInput.value = modalPosterValue;
+                urlInput.placeholder = 'https://example.com/poster.jpg';
+            }
+            renderPosterUI();
+        }
+
+        function compressImage(file, maxDim = 450, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.naturalWidth || img.width;
+                        let h = img.naturalHeight || img.height;
+                        if (!w || !h) { reject(new Error('bad image')); return; }
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                            else { w = Math.round(w * maxDim / h); h = maxDim; }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#0a0a0f';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('load error'));
+                    img.src = reader.result;
+                };
+                reader.onerror = () => reject(new Error('read error'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handlePosterFile(file) {
+            if (!file || !file.type || !file.type.startsWith('image/')) {
+                alert(t('notImage'));
+                return;
+            }
+            try {
+                const dataUrl = await compressImage(file);
+                modalPosterValue = dataUrl;
+                const urlInput = document.getElementById('itemPoster');
+                urlInput.value = '';
+                urlInput.placeholder = t('uploadedFromGallery');
+                renderPosterUI();
+            } catch (err) {
+                console.warn('image error', err);
+                alert(t('imageError'));
+            }
+        }
+
+        // أحداث صندوق الصورة
+        const dz = document.getElementById('posterDropzone');
+        const fileInput = document.getElementById('posterFileInput');
+
+        dz.addEventListener('click', (e) => {
+            if (e.target.closest('.dz-remove')) return;
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files && this.files[0];
+            if (file) handlePosterFile(file);
+            this.value = '';
+        });
+
+        dz.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dz.classList.add('dragover');
+        });
+
+        dz.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dz.classList.remove('dragover');
+        });
+
+        dz.addEventListener('drop', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dz.classList.remove('dragover');
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) handlePosterFile(file);
+        });
+
+        document.getElementById('removeUploadedPoster').addEventListener('click', (e) => {
+            e.stopPropagation();
+            modalPosterValue = '';
+            const urlInput = document.getElementById('itemPoster');
+            urlInput.value = '';
+            urlInput.placeholder = 'https://example.com/poster.jpg';
+            renderPosterUI();
+        });
+
+        // رابط الغلاف (في الأسفل) يحدّث المعاينة
+        document.getElementById('itemPoster').addEventListener('input', function() {
+            const v = this.value.trim();
+            modalPosterValue = v;
+            renderPosterUI();
+        });
+
+        // لصق صورة من الحافظة (Ctrl+V) أثناء فتح النافذة
+        document.addEventListener('paste', (e) => {
+            if (!document.getElementById('modalOverlay').classList.contains('active')) return;
+            const items = (e.clipboardData && e.clipboardData.items) || [];
+            for (const it of items) {
+                if (it.type && it.type.startsWith('image/')) {
+                    const file = it.getAsFile();
+                    if (file) {
+                        e.preventDefault();
+                        handlePosterFile(file);
+                        break;
+                    }
+                }
+            }
+        });
+
         // ===== MODAL & CRUD =====
         function openModal(sectionKey) {
             finishDrag();
@@ -1747,10 +1918,11 @@
             document.getElementById('editId').value = '';
             document.getElementById('editSection').value = sectionKey;
             document.getElementById('itemTitle').value = '';
-            document.getElementById('itemPoster').value = '';
             document.getElementById('itemYear').value = '';
             document.getElementById('itemImdb').value = '';
             
+            setModalPoster('');
+
             title.innerHTML = `<i class="fa-solid fa-plus"></i> ${t('modalAddTitle')}`;
             sectionSelect.value = sectionKey;
             sectionSelect.disabled = false;
@@ -1769,7 +1941,7 @@
             const editId = document.getElementById('editId').value;
             const editSection = document.getElementById('editSection').value;
             const title = document.getElementById('itemTitle').value.trim();
-            const poster = document.getElementById('itemPoster').value.trim();
+            const poster = (modalPosterValue || '').trim();
             const year = document.getElementById('itemYear').value.trim();
             const imdb = document.getElementById('itemImdb').value.trim();
             const sectionKey = document.getElementById('itemSection').value;
@@ -1784,7 +1956,7 @@
             const newItem = normalizeItem({
                 id: editId || 'item_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
                 title: title,
-                poster: poster || '',
+                poster: poster,
                 year: year,
                 imdb: imdb,
                 note: existing ? (existing.note || '') : ''
@@ -1816,10 +1988,11 @@
             document.getElementById('editId').value = id;
             document.getElementById('editSection').value = sectionKey;
             document.getElementById('itemTitle').value = item.title;
-            document.getElementById('itemPoster').value = item.poster || '';
             document.getElementById('itemYear').value = item.year || '';
             document.getElementById('itemImdb').value = item.imdb || '';
             document.getElementById('itemSection').value = sectionKey;
+
+            setModalPoster(item.poster || '');
             
             document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-pen"></i> ${t('modalEditTitle')}`;
             document.getElementById('itemSection').disabled = false;
