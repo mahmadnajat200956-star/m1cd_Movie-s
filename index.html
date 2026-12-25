@@ -20,6 +20,8 @@
             --text-secondary: #a0a0b8;
             --accent-blue: #3b82f6;
             --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
             --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
             --imdb-gold: #f5c518;
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -48,21 +50,42 @@
             justify-content: space-between;
             align-items: center;
             max-width: 1200px;
-            margin: 0 auto;
+            margin: 0 auto 8px;
             padding: 12px 20px 0;
-            margin-bottom: 8px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
+
+        .top-actions-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
         .social-links { display: flex; gap: 14px; align-items: center; }
 
         .social-links a {
             color: var(--text-secondary);
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             transition: color 0.2s ease, transform 0.2s ease;
             text-decoration: none;
         }
 
         .social-links a:hover { color: var(--accent-blue); transform: translateY(-2px); }
+
+        .icon-btn {
+            background: var(--bg-nav);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
 
         .lang-selector {
             display: flex;
@@ -90,7 +113,7 @@
         .lang-selector select option { background: var(--bg-card); color: var(--text-primary); }
 
         /* ===== HEADER ===== */
-        .app-header { text-align: center; padding: 12px 15px 15px; }
+        .app-header { text-align: center; padding: 12px 15px 10px; }
 
         .app-header h1 {
             font-size: 1.8rem;
@@ -99,16 +122,50 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 0;
+            margin-bottom: 4px;
             letter-spacing: -0.5px;
         }
+
+        .app-hint {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            opacity: 0.8;
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            max-width: 1200px;
+            margin: 0 auto 14px;
+            padding: 0 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.82rem;
+        }
+
+        .stat-card i { color: var(--accent-blue); font-size: 1rem; }
+        .stat-card.imdb i { color: var(--imdb-gold); }
+        .stat-card.notes i { color: var(--accent-purple); }
+        .stat-value { font-weight: 900; font-size: 0.95rem; color: var(--text-primary); }
+        .stat-label { color: var(--text-secondary); font-size: 0.75rem; }
 
         /* ===== NAVIGATION TABS ===== */
         .nav-tabs {
             display: flex;
             justify-content: center;
             gap: 8px;
-            padding: 0 10px 16px;
+            padding: 0 10px 14px;
             flex-wrap: wrap;
         }
 
@@ -116,10 +173,10 @@
             background: var(--bg-nav);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            padding: 9px 16px;
+            padding: 8px 14px;
             border-radius: 50px;
             font-family: 'Cairo', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -128,14 +185,14 @@
             gap: 6px;
         }
 
-        .nav-tab i { font-size: 1rem; }
+        .nav-tab i { font-size: 0.95rem; }
 
         .nav-tab .tab-count {
             background: rgba(255, 255, 255, 0.1);
             color: var(--text-secondary);
             padding: 1px 7px;
             border-radius: 10px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             min-width: 22px;
             text-align: center;
@@ -156,10 +213,82 @@
 
         .nav-tab.active .tab-count { background: rgba(255, 255, 255, 0.25); color: white; }
 
+        /* ===== SEARCH & SORT BAR ===== */
+        .controls-bar {
+            max-width: 1200px;
+            margin: 0 auto 14px;
+            padding: 0 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box i {
+            position: absolute;
+            inset-inline-start: 14px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 38px 10px 14px;
+            padding-inline-start: 38px;
+            padding-inline-end: 34px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-box input:focus { border-color: var(--accent-blue); }
+
+        .search-clear {
+            position: absolute;
+            inset-inline-end: 12px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .search-clear.show { display: block; }
+
+        .sort-select {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px 16px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .sort-select:focus { border-color: var(--accent-blue); }
+        .sort-select option { background: var(--bg-card); color: var(--text-primary); }
+
         /* ===== MAIN CONTENT ===== */
         .container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
 
-        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section { display: none; animation: fadeIn 0.35s ease; }
         .section.active { display: block; }
 
         @keyframes fadeIn {
@@ -177,6 +306,8 @@
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
             margin-bottom: 16px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .section-header h2 {
@@ -203,7 +334,7 @@
         }
 
         /* ===== ADD BUTTON ===== */
-        .add-btn-wrapper { display: flex; justify-content: center; margin-bottom: 18px; }
+        .add-btn-wrapper { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
 
         .add-btn {
             background: var(--accent-gradient);
@@ -223,6 +354,14 @@
         }
 
         .add-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(59, 130, 246, 0.5); }
+
+        .add-btn.danger-btn {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+            box-shadow: none;
+        }
+        .add-btn.danger-btn:hover { background: #ef4444; color: #fff; }
 
         /* ===== CARDS GRID ===== */
         .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -299,7 +438,8 @@
         .card-poster-placeholder span { font-size: 0.68rem; opacity: 0.6; }
 
         .badge-year,
-        .badge-imdb {
+        .badge-imdb,
+        .badge-source {
             position: absolute;
             top: 6px;
             padding: 2px 6px;
@@ -327,6 +467,15 @@
             display: flex;
             align-items: center;
             gap: 3px;
+        }
+
+        .badge-source {
+            top: auto;
+            bottom: 6px;
+            inset-inline-start: 6px;
+            background: rgba(139, 92, 246, 0.85);
+            color: #fff;
+            font-size: 0.58rem;
         }
 
         .badge-note {
@@ -383,18 +532,19 @@
             gap: 4px;
         }
 
-        .card-actions { display: flex; gap: 5px; }
+        .card-actions { display: flex; gap: 4px; flex-wrap: wrap; }
 
         .card-actions button {
             flex: 1;
-            padding: 6px 0;
+            min-width: 44px;
+            padding: 6px 2px;
             border-radius: 7px;
             border: 1px solid var(--border-color);
             background: transparent;
             color: var(--text-secondary);
             cursor: pointer;
             font-family: 'Cairo', sans-serif;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 600;
             transition: all 0.2s ease;
             display: flex;
@@ -409,10 +559,143 @@
             color: var(--accent-blue);
         }
 
+        .card-actions button.watched-btn:hover,
+        .card-actions button.restore-btn:hover {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
         .card-actions button.delete-btn:hover {
             background: rgba(239, 68, 68, 0.15);
-            border-color: #ef4444;
-            color: #ef4444;
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        /* ===== NO PHOTOS LIST (With Edit & Long-Press Reorder) ===== */
+        .nophotos-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nophotos-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+            cursor: grab;
+        }
+
+        .nophotos-item:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .nophotos-item.dragging {
+            transform: scale(1.03);
+            border: 2px solid var(--accent-blue) !important;
+            box-shadow: 0 0 22px rgba(59, 130, 246, 0.75);
+            z-index: 100;
+            opacity: 0.92;
+            cursor: grabbing;
+        }
+
+        .nophotos-item.checked .np-title {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .np-num {
+            min-width: 34px;
+            font-weight: 900;
+            color: var(--accent-blue);
+            font-size: 0.92rem;
+            text-align: center;
+        }
+
+        .np-check-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .np-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-dark);
+            cursor: pointer;
+            display: grid;
+            place-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .np-checkbox:hover { border-color: var(--accent-blue); }
+
+        .np-checkbox:checked {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .np-checkbox:checked::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 0.75rem;
+            color: #fff;
+        }
+
+        .np-title {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .np-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .np-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .np-btn:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .np-btn.del:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--accent-red);
+            color: var(--accent-red);
         }
 
         /* ===== EMPTY STATE ===== */
@@ -560,7 +843,7 @@
         .form-row { display: flex; gap: 10px; }
         .form-row .form-group { flex: 1; }
 
-        /* ===== صندوق سحب وإفلات الصورة ===== */
+        /* ===== DROPZONE ===== */
         .poster-dropzone {
             position: relative;
             border: 2px dashed var(--border-color);
@@ -711,19 +994,22 @@
             color: #f87171 !important;
         }
 
-        /* ===== تخصيص الهاتف ===== */
+        /* ===== MOBILE ===== */
         @media (max-width: 600px) {
             .top-bar { padding: 10px 12px 0; }
             .social-links { gap: 10px; }
-            .social-links a { font-size: 1.2rem; }
-            .lang-selector { padding: 5px 10px; }
-            .lang-selector select { font-size: 0.75rem; }
+            .social-links a { font-size: 1.15rem; }
+            .icon-btn { padding: 5px 9px; font-size: 0.7rem; }
+            .lang-selector { padding: 5px 9px; }
+            .lang-selector select { font-size: 0.72rem; }
 
-            .app-header { padding: 10px 10px 10px; }
             .app-header h1 { font-size: 1.45rem; }
+            .stats-bar { gap: 6px; }
+            .stat-card { padding: 8px 6px; flex-direction: column; gap: 2px; text-align: center; }
+            .stat-label { font-size: 0.65rem; }
 
-            .nav-tab { padding: 7px 12px; font-size: 0.78rem; gap: 4px; }
-            .nav-tab .tab-count { padding: 1px 5px; font-size: 0.65rem; min-width: 18px; }
+            .nav-tab { padding: 6px 10px; font-size: 0.74rem; gap: 4px; }
+            .nav-tab .tab-count { padding: 1px 5px; font-size: 0.62rem; min-width: 18px; }
 
             .container { padding: 0 8px; }
 
@@ -736,20 +1022,22 @@
             .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 
             .card-body { padding: 6px; }
-
             .card-title { font-size: 0.7rem; margin-bottom: 4px; line-height: 1.25; }
-
             .card-note-preview { font-size: 0.58rem; padding: 2px 4px; margin-bottom: 5px; }
 
             .badge-year,
             .badge-imdb { font-size: 0.55rem; padding: 1px 4px; top: 4px; }
             .badge-year { inset-inline-start: 4px; }
             .badge-imdb { inset-inline-end: 4px; }
+            .badge-source { font-size: 0.5rem; bottom: 4px; inset-inline-start: 4px; }
             .badge-note { width: 18px; height: 18px; font-size: 0.55rem; bottom: 4px; inset-inline-end: 4px; }
 
             .card-actions { flex-direction: column; gap: 4px; }
-
             .card-actions button { padding: 4px 0; font-size: 0.65rem; gap: 3px; }
+
+            .nophotos-item { padding: 10px 12px; gap: 8px; }
+            .np-title { font-size: 0.85rem; }
+            .np-btn { width: 28px; height: 28px; font-size: 0.75rem; }
 
             .drag-toolbar .drag-hint { display: none; }
         }
@@ -764,24 +1052,57 @@
             <a href="https://t.me/m1c_d" target="_blank" title="@m1c_d"><i class="fa-brands fa-telegram"></i></a>
             <a href="https://www.snapchat.com/add/m1c_d" target="_blank" title="@m1c_d"><i class="fa-brands fa-snapchat"></i></a>
         </div>
-        <div class="lang-selector">
-            <i class="fa-solid fa-globe"></i>
-            <select id="langSelect">
-                <option value="ar">عربي</option>
-                <option value="en">English</option>
-                <option value="ku">کوردی</option>
-            </select>
+        <div class="top-actions-right">
+            <button class="icon-btn" onclick="exportBackup()" title="Export JSON">
+                <i class="fa-solid fa-download"></i> <span data-i18n="exportBtn"></span>
+            </button>
+            <button class="icon-btn" onclick="document.getElementById('importFileInput').click()" title="Import JSON">
+                <i class="fa-solid fa-upload"></i> <span data-i18n="importBtn"></span>
+            </button>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+            <div class="lang-selector">
+                <i class="fa-solid fa-globe"></i>
+                <select id="langSelect">
+                    <option value="ar">عربي</option>
+                    <option value="en">English</option>
+                    <option value="ku">کوردی</option>
+                </select>
+            </div>
         </div>
     </div>
 
-    <!-- HEADER (بدون النص التوضيحي) -->
+    <!-- HEADER -->
     <header class="app-header">
         <h1><i class="fa-solid fa-clapperboard"></i> <span data-i18n="appTitle"></span></h1>
+        <div class="app-hint" data-i18n="doubleTapHint"></div>
     </header>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <i class="fa-solid fa-layer-group"></i>
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label" data-i18n="statTotal"></span>
+        </div>
+        <div class="stat-card imdb">
+            <i class="fa-brands fa-imdb"></i>
+            <span class="stat-value" id="stat-avg-imdb">0.0</span>
+            <span class="stat-label" data-i18n="statAvgImdb"></span>
+        </div>
+        <div class="stat-card notes">
+            <i class="fa-solid fa-note-sticky"></i>
+            <span class="stat-value" id="stat-notes">0</span>
+            <span class="stat-label" data-i18n="statNotes"></span>
+        </div>
+    </div>
 
     <!-- NAVIGATION TABS -->
     <nav class="nav-tabs">
-        <button class="nav-tab active" data-section="movies">
+        <button class="nav-tab active" data-section="all">
+            <i class="fa-solid fa-border-all"></i> <span>all</span>
+            <span class="tab-count" id="tab-count-all">0</span>
+        </button>
+        <button class="nav-tab" data-section="movies">
             <i class="fa-solid fa-film"></i> <span data-i18n="navMovies"></span>
             <span class="tab-count" id="tab-count-movies">0</span>
         </button>
@@ -797,12 +1118,46 @@
             <i class="fa-solid fa-hourglass-half"></i> <span data-i18n="navWatchlist"></span>
             <span class="tab-count" id="tab-count-watchlist">0</span>
         </button>
+        <button class="nav-tab" data-section="nophotos">
+            <i class="fa-solid fa-list-check"></i> <span>no photos</span>
+            <span class="tab-count" id="tab-count-nophotos">0</span>
+        </button>
+        <button class="nav-tab" data-section="trash">
+            <i class="fa-solid fa-trash-can"></i> <span data-i18n="navTrash"></span>
+            <span class="tab-count" id="tab-count-trash">0</span>
+        </button>
     </nav>
+
+    <!-- SEARCH & SORT BAR -->
+    <div class="controls-bar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" oninput="handleSearchInput()">
+            <button class="search-clear" id="searchClearBtn" onclick="clearSearch()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <select class="sort-select" id="sortSelect" onchange="handleSortChange()">
+            <option value="default" data-i18n="sortDefault"></option>
+            <option value="year_desc" data-i18n="sortYearDesc"></option>
+            <option value="imdb_desc" data-i18n="sortImdbDesc"></option>
+            <option value="title_asc" data-i18n="sortTitleAsc"></option>
+        </select>
+    </div>
 
     <!-- MAIN CONTENT -->
     <main class="container">
 
-        <section id="section-movies" class="section active">
+        <!-- ALL SECTION -->
+        <section id="section-all" class="section active">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-border-all"></i> <span>all</span></h2>
+                <span class="section-count" id="count-all">0</span>
+            </div>
+            <div class="cards-grid" id="grid-all"></div>
+        </section>
+
+        <section id="section-movies" class="section">
             <div class="section-header">
                 <h2><i class="fa-solid fa-film"></i> <span data-i18n="sectionMovies"></span></h2>
                 <span class="section-count" id="count-movies">0</span>
@@ -854,6 +1209,34 @@
             <div class="cards-grid" id="grid-watchlist"></div>
         </section>
 
+        <!-- NO PHOTOS SECTION -->
+        <section id="section-nophotos" class="section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-list-check"></i> <span>no photos</span></h2>
+                <span class="section-count" id="count-nophotos">0</span>
+            </div>
+            <div class="add-btn-wrapper">
+                <button class="add-btn" onclick="addNoPhotoPrompt()">
+                    <i class="fa-solid fa-plus"></i> <span data-i18n="addNoPhoto"></span>
+                </button>
+            </div>
+            <div class="nophotos-list" id="list-nophotos"></div>
+        </section>
+
+        <!-- TRASH SECTION -->
+        <section id="section-trash" class="section">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-trash-can"></i> <span data-i18n="navTrash"></span></h2>
+                <span class="section-count" id="count-trash">0</span>
+            </div>
+            <div class="add-btn-wrapper">
+                <button class="add-btn danger-btn" onclick="emptyTrash()">
+                    <i class="fa-solid fa-broom"></i> <span data-i18n="emptyTrash"></span>
+                </button>
+            </div>
+            <div class="cards-grid" id="grid-trash"></div>
+        </section>
+
     </main>
 
     <!-- DRAG TOOLBAR -->
@@ -864,7 +1247,7 @@
         <button class="done-btn" onclick="finishDrag()"><i class="fa-solid fa-check"></i> <span data-i18n="dragDone"></span></button>
     </div>
 
-    <!-- MODAL (إضافة/تعديل) -->
+    <!-- MODAL (Add / Edit) -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal">
             <h2 id="modalTitle"></h2>
@@ -961,10 +1344,22 @@
         const translations = {
             ar: {
                 appTitle: 'قائمتي السينمائية',
+                doubleTapHint: 'اضغط مرتين على أي بطاقة لإضافة ملاحظة • اضغط مطولاً لإعادة الترتيب',
+                exportBtn: 'تصدير',
+                importBtn: 'استيراد',
+                statTotal: 'إجمالي الأعمال',
+                statAvgImdb: 'متوسط IMDb',
+                statNotes: 'ملاحظات',
+                searchPlaceholder: 'ابحث باسم العمل، السنة، أو الملاحظة...',
+                sortDefault: 'الترتيب الافتراضي',
+                sortYearDesc: 'الأحدث سنةً',
+                sortImdbDesc: 'الأعلى تقييم IMDb',
+                sortTitleAsc: 'أبجدياً (A-Z)',
                 navMovies: 'أفلام',
                 navMarvel: 'عالم مارفل',
                 navSeries: 'مسلسلات',
                 navWatchlist: 'مشاهدة لاحقاً',
+                navTrash: 'المحذوفات',
                 sectionMovies: 'أفلام',
                 sectionMarvel: 'عالم مارفل',
                 sectionSeries: 'مسلسلات',
@@ -973,6 +1368,11 @@
                 addMarvel: 'إضافة عمل من مارفل',
                 addSeries: 'إضافة مسلسل جديد',
                 addWatchlist: 'إضافة للمشاهدة اللاحقة',
+                addNoPhoto: 'إضافة اسم جديد',
+                emptyTrash: 'إفراغ السلة',
+                restore: 'استرجاع',
+                deleteForever: 'حذف نهائي',
+                moveToMovies: 'تمت المشاهدة',
                 edit: 'تعديل',
                 delete: 'حذف',
                 modalAddTitle: 'إضافة عمل جديد',
@@ -995,13 +1395,18 @@
                 cancel: 'إلغاء',
                 save: 'حفظ',
                 emptyTitle: 'هذا القسم فارغ حالياً',
-                emptySubtitle: 'اضغط على "إضافة" لبدء بناء قائمتك',
+                emptySubtitle: 'اضغط على "إضافة" أو عدّل عبارة البحث',
                 dragHint: 'اسحب أو اختر مكان:',
                 dragTop: 'للأول',
                 dragBottom: 'للأخير',
                 dragDone: 'تم',
-                confirmDeletePrefix: 'هل أنت متأكد من حذف',
+                confirmDeletePrefix: 'نقل إلى سلة المحذوفات:',
+                confirmDeleteForever: 'هل أنت متأكد من الحذف النهائي لـ',
+                confirmEmptyTrash: 'هل تريد إفراغ سلة المحذوفات بالكامل؟',
                 alertTitle: 'الرجاء إدخال اسم العمل الفني',
+                promptNoPhoto: 'اكتب اسم الفيلم أو المسلسل:',
+                importSuccess: 'تم استيراد النسخة الاحتياطية بنجاح!',
+                importError: 'ملف النسخة الاحتياطية غير صالح',
                 noPoster: 'لا يوجد غلاف',
                 noteLabel: 'ملاحظاتك (تاريخ المشاهدة، المكان، رأيك...)',
                 notePlaceholder: 'مثلاً: شاهدته يوم 2025/01/10 على Netflix...',
@@ -1013,10 +1418,22 @@
             },
             en: {
                 appTitle: 'My Cinematic Watchlist',
+                doubleTapHint: 'Double-tap any card to add a note • Long-press to reorder',
+                exportBtn: 'Export',
+                importBtn: 'Import',
+                statTotal: 'Total Titles',
+                statAvgImdb: 'Avg IMDb',
+                statNotes: 'Notes',
+                searchPlaceholder: 'Search by title, year, or note...',
+                sortDefault: 'Default Order',
+                sortYearDesc: 'Newest Year',
+                sortImdbDesc: 'Highest IMDb',
+                sortTitleAsc: 'Alphabetical (A-Z)',
                 navMovies: 'Movies',
                 navMarvel: 'Marvel',
                 navSeries: 'Series',
                 navWatchlist: 'Watch Later',
+                navTrash: 'Trash',
                 sectionMovies: 'Movies',
                 sectionMarvel: 'Marvel',
                 sectionSeries: 'Series',
@@ -1025,6 +1442,11 @@
                 addMarvel: 'Add Marvel Title',
                 addSeries: 'Add New Series',
                 addWatchlist: 'Add to Watch Later',
+                addNoPhoto: 'Add New Name',
+                emptyTrash: 'Empty Trash',
+                restore: 'Restore',
+                deleteForever: 'Delete',
+                moveToMovies: 'Watched',
                 edit: 'Edit',
                 delete: 'Delete',
                 modalAddTitle: 'Add New Item',
@@ -1046,14 +1468,19 @@
                 optionWatchlist: 'Watch Later',
                 cancel: 'Cancel',
                 save: 'Save',
-                emptyTitle: 'This section is currently empty',
-                emptySubtitle: 'Click "Add" to start building your list',
+                emptyTitle: 'Nothing to show here',
+                emptySubtitle: 'Click "Add" or adjust your search query',
                 dragHint: 'Drag or choose position:',
                 dragTop: 'To Top',
                 dragBottom: 'To Bottom',
                 dragDone: 'Done',
-                confirmDeletePrefix: 'Are you sure you want to delete',
+                confirmDeletePrefix: 'Move to trash:',
+                confirmDeleteForever: 'Permanently delete',
+                confirmEmptyTrash: 'Empty the entire trash?',
                 alertTitle: 'Please enter the title',
+                promptNoPhoto: 'Enter movie or series name:',
+                importSuccess: 'Backup imported successfully!',
+                importError: 'Invalid backup file',
                 noPoster: 'No poster',
                 noteLabel: 'Your Notes (watch date, where, thoughts...)',
                 notePlaceholder: 'e.g. Watched on 2025/01/10 on Netflix...',
@@ -1065,10 +1492,22 @@
             },
             ku: {
                 appTitle: 'لیستی سینەمایی من',
+                doubleTapHint: 'دوو جار کلیک لەسەر کارت بکە بۆ تێبینی • دەستت ڕابگرە بۆ ڕێکخستنەوە',
+                exportBtn: 'ناردن',
+                importBtn: 'هێنان',
+                statTotal: 'کۆی بەرهەمەکان',
+                statAvgImdb: 'تێکڕای IMDb',
+                statNotes: 'تێبینیەکان',
+                searchPlaceholder: 'گەڕان بە ناو، ساڵ یان تێبینی...',
+                sortDefault: 'ڕیزبەندی سەرەکی',
+                sortYearDesc: 'نوێترین ساڵ',
+                sortImdbDesc: 'بەرزترین IMDb',
+                sortTitleAsc: 'بەپێی ئەلفوبێ (A-Z)',
                 navMovies: 'فیلمەکان',
                 navMarvel: 'جیهانی ماڕڤڵ',
                 navSeries: 'زنجیرەکان',
                 navWatchlist: 'دواتر ببینرێت',
+                navTrash: 'سڕاوەکان',
                 sectionMovies: 'فیلمەکان',
                 sectionMarvel: 'جیهانی ماڕڤڵ',
                 sectionSeries: 'زنجیرەکان',
@@ -1077,6 +1516,11 @@
                 addMarvel: 'زیادکردنی بەرهەمی ماڕڤڵ',
                 addSeries: 'زیادکردنی زنجیرەی نوێ',
                 addWatchlist: 'زیادکردن بۆ دواتر',
+                addNoPhoto: 'زیادکردنی ناوی نوێ',
+                emptyTrash: 'بەتاڵکردنی زبڵدان',
+                restore: 'گەڕاندنەوە',
+                deleteForever: 'سڕینەوەی هەمیشەیی',
+                moveToMovies: 'بینراوە',
                 edit: 'دەستکاری',
                 delete: 'سڕینەوە',
                 modalAddTitle: 'زیادکردنی بەرهەمی نوێ',
@@ -1098,14 +1542,19 @@
                 optionWatchlist: 'دواتر ببینرێت',
                 cancel: 'پاشگەزبوونەوە',
                 save: 'پاشەکەوتکردن',
-                emptyTitle: 'ئەم بەشە ئێستا بەتاڵە',
-                emptySubtitle: 'کلیک لە "زیادکردن" بکە بۆ دەستپێکردنی لیستەکەت',
+                emptyTitle: 'ئەم بەشە بەتاڵە',
+                emptySubtitle: 'کلیک لە "زیادکردن" بکە یان گەڕانەکەت بگۆڕە',
                 dragHint: 'ڕایبکێشە یان شوێن هەڵبژێرە:',
                 dragTop: 'بۆ یەکەم',
                 dragBottom: 'بۆ کۆتا',
                 dragDone: 'تەواو',
-                confirmDeletePrefix: 'دڵنیای لە سڕینەوەی',
+                confirmDeletePrefix: 'گواستنەوە بۆ سڕاوەکان:',
+                confirmDeleteForever: 'دڵنیای لە سڕینەوەی هەمیشەیی',
+                confirmEmptyTrash: 'دەتەوێت هەموو سڕاوەکان بسڕیتەوە؟',
                 alertTitle: 'تکایە ناوی بەرهەمەکە بنووسە',
+                promptNoPhoto: 'ناوی فیلم یان زنجیرە بنووسە:',
+                importSuccess: 'کۆپی یەدەگ بە سەرکەوتوویی هێنرا!',
+                importError: 'فایلەکە هەڵەیە',
                 noPoster: 'بەرگ نییە',
                 noteLabel: 'تێبینیەکانت (بەرواری بینین، شوێن، بیروڕا...)',
                 notePlaceholder: 'بۆ نموونە: لە 2025/01/10 بینیم...',
@@ -1118,13 +1567,15 @@
         };
 
         let currentLang = localStorage.getItem('cineWatchlistLang') || 'ar';
+        let currentSearch = '';
+        let currentSort = 'default';
 
         function t(key) {
             return (translations[currentLang] && translations[currentLang][key]) || key;
         }
 
         // ===== DATA =====
-        const DATA_VERSION = 'v5_meta_notes';
+        const DATA_VERSION = 'v7_nophotos_edit_reorder';
         const STORAGE_KEY = 'cineWatchlistData';
         const VERSION_KEY = 'cineWatchlistVersion';
 
@@ -1256,7 +1707,11 @@
                 { id: 'w2', title: 'Guardians of the Galaxy Vol. 3', year: '2023', imdb: '7.9', poster: 'https://image.tmdb.org/t/p/w500/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg' },
                 { id: 'w3', title: 'Captain America: Brave New World', year: '2025', imdb: '6.1', poster: 'https://image.tmdb.org/t/p/w500/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg' },
                 { id: 'w4', title: 'Avengers: Doomsday', year: '2026', imdb: 'TBA', poster: 'https://passport-go.everyday.in.th/m/stth/2026/01/84d256eabe93f184c249265ed6a5625cd2c39e9a.jpg?format=webp' }
-            ]
+            ],
+            trash: [],
+            customNoPhotos: [],
+            noPhotosOrder: [],
+            checkedMap: {}
         };
 
         // ===== LOAD / MIGRATE DATA =====
@@ -1269,7 +1724,8 @@
                 poster: item.poster || '',
                 year: item.year !== undefined ? String(item.year) : '',
                 imdb: item.imdb !== undefined ? String(item.imdb) : '',
-                note: item.note || ''
+                note: item.note || '',
+                originalSection: item.originalSection || ''
             };
         }
 
@@ -1285,43 +1741,19 @@
             if (!data) {
                 localStorage.setItem(VERSION_KEY, DATA_VERSION);
                 const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                ['movies','marvel','series','watchlist'].forEach(k => fresh[k] = fresh[k].map(normalizeItem));
+                ['movies','marvel','series','watchlist','trash'].forEach(k => fresh[k] = (fresh[k] || []).map(normalizeItem));
                 return fresh;
             }
 
-            if (localStorage.getItem(VERSION_KEY) !== DATA_VERSION) {
-                const refById = {};
-                const refByTitle = {};
-                ['movies','marvel','series','watchlist'].forEach(k => {
-                    (DEFAULT_DATA[k] || []).forEach(it => {
-                        refById[it.id] = it;
-                        refByTitle[it.title.toLowerCase()] = it;
-                    });
-                });
+            ['movies','marvel','series','watchlist','trash'].forEach(k => {
+                if (!Array.isArray(data[k])) data[k] = [];
+                data[k] = data[k].map(normalizeItem);
+            });
+            if (!Array.isArray(data.customNoPhotos)) data.customNoPhotos = [];
+            if (!Array.isArray(data.noPhotosOrder)) data.noPhotosOrder = [];
+            if (!data.checkedMap || typeof data.checkedMap !== 'object') data.checkedMap = {};
 
-                ['movies','series','watchlist'].forEach(k => {
-                    if (Array.isArray(data[k])) {
-                        data[k] = data[k].map(it => {
-                            const ref = refById[it.id] || refByTitle[(it.title || '').toLowerCase()];
-                            return normalizeItem({
-                                ...it,
-                                year: (it.year !== undefined && it.year !== '') ? it.year : (ref ? ref.year : ''),
-                                imdb: (it.imdb !== undefined && it.imdb !== '') ? it.imdb : (ref ? ref.imdb : ''),
-                                note: it.note || ''
-                            });
-                        });
-                    }
-                });
-
-                data.marvel = MARVEL_39.map(normalizeItem);
-
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-                localStorage.setItem(VERSION_KEY, DATA_VERSION);
-            } else {
-                ['movies','marvel','series','watchlist'].forEach(k => {
-                    if (Array.isArray(data[k])) data[k] = data[k].map(normalizeItem);
-                });
-            }
+            localStorage.setItem(VERSION_KEY, DATA_VERSION);
             return data;
         }
 
@@ -1334,6 +1766,95 @@
                     alert(t('storageFull'));
                 }
             }
+        }
+
+        // ===== BACKUP (EXPORT / IMPORT) =====
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const d = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `my-watchlist-backup-${d}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('importFileInput').addEventListener('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.movies)) {
+                        throw new Error('Invalid');
+                    }
+                    ['movies','marvel','series','watchlist','trash'].forEach(k => {
+                        parsed[k] = Array.isArray(parsed[k]) ? parsed[k].map(normalizeItem) : [];
+                    });
+                    if (!Array.isArray(parsed.customNoPhotos)) parsed.customNoPhotos = [];
+                    if (!Array.isArray(parsed.noPhotosOrder)) parsed.noPhotosOrder = [];
+                    if (!parsed.checkedMap || typeof parsed.checkedMap !== 'object') parsed.checkedMap = {};
+                    appData = parsed;
+                    saveData();
+                    renderAll();
+                    alert(t('importSuccess'));
+                } catch (e) {
+                    alert(t('importError'));
+                }
+            };
+            reader.readAsText(file);
+            this.value = '';
+        });
+
+        // ===== SEARCH & SORT =====
+        function handleSearchInput() {
+            const input = document.getElementById('searchInput');
+            currentSearch = input.value.trim().toLowerCase();
+            document.getElementById('searchClearBtn').classList.toggle('show', currentSearch.length > 0);
+            renderAll();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            currentSearch = '';
+            document.getElementById('searchClearBtn').classList.remove('show');
+            renderAll();
+        }
+
+        function handleSortChange() {
+            currentSort = document.getElementById('sortSelect').value;
+            renderAll();
+        }
+
+        function parseYearNum(y) {
+            const m = String(y || '').match(/\d{4}/);
+            return m ? parseInt(m[0], 10) : 0;
+        }
+
+        function parseImdbNum(val) {
+            const n = parseFloat(val);
+            return isNaN(n) ? -1 : n;
+        }
+
+        function filterAndSortItems(items) {
+            let result = items.slice();
+            if (currentSearch) {
+                result = result.filter(it =>
+                    (it.title || '').toLowerCase().includes(currentSearch) ||
+                    (it.year || '').toLowerCase().includes(currentSearch) ||
+                    (it.note || '').toLowerCase().includes(currentSearch)
+                );
+            }
+            if (currentSort === 'year_desc') {
+                result.sort((a, b) => parseYearNum(b.year) - parseYearNum(a.year));
+            } else if (currentSort === 'imdb_desc') {
+                result.sort((a, b) => parseImdbNum(b.imdb) - parseImdbNum(a.imdb));
+            } else if (currentSort === 'title_asc') {
+                result.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+            }
+            return result;
         }
 
         // ===== APPLY LANGUAGE =====
@@ -1351,15 +1872,9 @@
                 }
             });
 
+            document.getElementById('searchInput').placeholder = t('searchPlaceholder');
             const noteText = document.getElementById('noteText');
             if (noteText) noteText.placeholder = t('notePlaceholder');
-
-            const modalOverlay = document.getElementById('modalOverlay');
-            if (modalOverlay.classList.contains('active')) {
-                const editId = document.getElementById('editId').value;
-                document.getElementById('modalTitle').innerHTML = `<i class="fa-solid ${editId ? 'fa-pen' : 'fa-plus'}"></i> ${t(editId ? 'modalEditTitle' : 'modalAddTitle')}`;
-                renderPosterUI();
-            }
 
             document.getElementById('langSelect').value = lang;
             renderAll();
@@ -1383,38 +1898,76 @@
             });
         });
 
-        // ===== COUNTS =====
-        function updateCounts() {
-            ['movies', 'marvel', 'series', 'watchlist'].forEach(key => {
-                const count = (appData[key] || []).length;
-                const sectionCount = document.getElementById(`count-${key}`);
-                if (sectionCount) sectionCount.textContent = count;
-                const tabCount = document.getElementById(`tab-count-${key}`);
-                if (tabCount) tabCount.textContent = count;
+        // ===== COMBINED "ALL" ITEMS =====
+        function getAllCombinedItems() {
+            const list = [];
+            ['movies', 'marvel', 'series'].forEach(sec => {
+                (appData[sec] || []).forEach(it => {
+                    list.push({ ...it, _sourceSection: sec });
+                });
             });
+            return list;
         }
 
-        // ===== RENDER SECTION =====
-        function renderSection(sectionKey) {
-            const grid = document.getElementById(`grid-${sectionKey}`);
-            const items = appData[sectionKey] || [];
-            
-            if (items.length === 0) {
-                grid.innerHTML = `
-                    <div class="empty-state" style="grid-column: 1 / -1;">
-                        <i class="fa-regular fa-folder-open"></i>
-                        <p>${t('emptyTitle')}</p>
-                        <p style="font-size: 0.8rem; opacity: 0.7;">${t('emptySubtitle')}</p>
-                    </div>
-                `;
-                return;
-            }
+        // ===== STATS & COUNTS =====
+        function updateCountsAndStats() {
+            const allCombined = getAllCombinedItems();
+            const npTotal = allCombined.length + (appData.customNoPhotos || []).length;
 
-            grid.innerHTML = items.map(item => {
-                const hasYear = item.year && item.year.trim() !== '';
-                const hasImdb = item.imdb && item.imdb.trim() !== '';
-                const hasNote = item.note && item.note.trim() !== '';
-                return `
+            const counts = {
+                all: allCombined.length,
+                movies: (appData.movies || []).length,
+                marvel: (appData.marvel || []).length,
+                series: (appData.series || []).length,
+                watchlist: (appData.watchlist || []).length,
+                nophotos: npTotal,
+                trash: (appData.trash || []).length
+            };
+
+            Object.keys(counts).forEach(key => {
+                const sc = document.getElementById(`count-${key}`);
+                if (sc) sc.textContent = counts[key];
+                const tc = document.getElementById(`tab-count-${key}`);
+                if (tc) tc.textContent = counts[key];
+            });
+
+            document.getElementById('stat-total').textContent = allCombined.length;
+            const validScores = allCombined.map(i => parseFloat(i.imdb)).filter(n => !isNaN(n));
+            const avg = validScores.length ? (validScores.reduce((a, b) => a + b, 0) / validScores.length).toFixed(1) : '0.0';
+            document.getElementById('stat-avg-imdb').textContent = avg;
+            const notesCount = [...allCombined, ...(appData.watchlist || [])].filter(i => i.note && i.note.trim() !== '').length;
+            document.getElementById('stat-notes').textContent = notesCount;
+        }
+
+        // ===== RENDER CARDS =====
+        function buildCardHtml(item, sectionKey, isTrash = false, sourceLabel = '') {
+            const hasYear = item.year && item.year.trim() !== '';
+            const hasImdb = item.imdb && item.imdb.trim() !== '';
+            const hasNote = item.note && item.note.trim() !== '';
+
+            const actionsHtml = isTrash
+                ? `
+                    <button onpointerdown="event.stopPropagation()" class="restore-btn" onclick="restoreItem('${item.id}')">
+                        <i class="fa-solid fa-rotate-left"></i> ${t('restore')}
+                    </button>
+                    <button onpointerdown="event.stopPropagation()" class="delete-btn" onclick="deleteForever('${item.id}')">
+                        <i class="fa-solid fa-trash"></i> ${t('deleteForever')}
+                    </button>
+                `
+                : `
+                    ${sectionKey === 'watchlist' ? `
+                    <button onpointerdown="event.stopPropagation()" class="watched-btn" onclick="moveWatchlistToMovies('${item.id}')" title="${t('moveToMovies')}">
+                        <i class="fa-solid fa-check"></i>
+                    </button>` : ''}
+                    <button onpointerdown="event.stopPropagation()" onclick="editItem('${sectionKey}', '${item.id}')">
+                        <i class="fa-solid fa-pen"></i> ${t('edit')}
+                    </button>
+                    <button onpointerdown="event.stopPropagation()" class="delete-btn" onclick="deleteItem('${sectionKey}', '${item.id}')">
+                        <i class="fa-solid fa-trash"></i> ${t('delete')}
+                    </button>
+                `;
+
+            return `
                 <div class="card" data-id="${item.id}" data-section="${sectionKey}">
                     <div class="card-poster-wrap">
                         ${item.poster 
@@ -1427,23 +1980,173 @@
                         </div>
                         ${hasYear ? `<span class="badge-year">${escapeHtml(item.year)}</span>` : ''}
                         ${hasImdb ? `<span class="badge-imdb"><i class="fa-brands fa-imdb"></i> ${escapeHtml(item.imdb)}</span>` : ''}
+                        ${sourceLabel ? `<span class="badge-source">${escapeHtml(sourceLabel)}</span>` : ''}
                         ${hasNote ? `<span class="badge-note" title="${escapeHtml(item.note)}"><i class="fa-solid fa-note-sticky"></i></span>` : ''}
                     </div>
                     <div class="card-body">
                         <div class="card-title">${escapeHtml(item.title)}</div>
                         ${hasNote ? `<div class="card-note-preview"><i class="fa-solid fa-note-sticky"></i> ${escapeHtml(item.note)}</div>` : ''}
-                        <div class="card-actions">
-                            <button onpointerdown="event.stopPropagation()" onclick="editItem('${sectionKey}', '${item.id}')">
-                                <i class="fa-solid fa-pen"></i> ${t('edit')}
-                            </button>
-                            <button onpointerdown="event.stopPropagation()" class="delete-btn" onclick="deleteItem('${sectionKey}', '${item.id}')">
-                                <i class="fa-solid fa-trash"></i> ${t('delete')}
-                            </button>
-                        </div>
+                        <div class="card-actions">${actionsHtml}</div>
                     </div>
                 </div>
             `;
+        }
+
+        function getEmptyHtml() {
+            return `
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <p>${t('emptyTitle')}</p>
+                    <p style="font-size: 0.8rem; opacity: 0.7;">${t('emptySubtitle')}</p>
+                </div>
+            `;
+        }
+
+        function renderSection(sectionKey) {
+            const grid = document.getElementById(`grid-${sectionKey}`);
+            if (!grid) return;
+
+            if (sectionKey === 'all') {
+                const items = filterAndSortItems(getAllCombinedItems());
+                if (items.length === 0) { grid.innerHTML = getEmptyHtml(); return; }
+                const sourceNames = { movies: t('navMovies'), marvel: 'Marvel', series: t('navSeries') };
+                grid.innerHTML = items.map(it => buildCardHtml(it, it._sourceSection, false, sourceNames[it._sourceSection] || '')).join('');
+                return;
+            }
+
+            if (sectionKey === 'trash') {
+                const items = filterAndSortItems(appData.trash || []);
+                if (items.length === 0) { grid.innerHTML = getEmptyHtml(); return; }
+                grid.innerHTML = items.map(it => buildCardHtml(it, 'trash', true, '')).join('');
+                return;
+            }
+
+            const items = filterAndSortItems(appData[sectionKey] || []);
+            if (items.length === 0) { grid.innerHTML = getEmptyHtml(); return; }
+            grid.innerHTML = items.map(it => buildCardHtml(it, sectionKey, false, '')).join('');
+        }
+
+        // ===== NO PHOTOS LIST (ORDERED + EDIT + DELETE + CHECKBOX) =====
+        function getOrderedNoPhotos() {
+            const combined = getAllCombinedItems().map(it => ({
+                id: it.id,
+                title: it.title,
+                section: it._sourceSection,
+                isCustom: false
+            }));
+            const custom = (appData.customNoPhotos || []).map(it => ({
+                id: it.id,
+                title: it.title,
+                section: 'customNoPhotos',
+                isCustom: true
+            }));
+
+            let allRows = [...combined, ...custom];
+            const order = appData.noPhotosOrder || [];
+
+            if (order.length > 0) {
+                const map = new Map(allRows.map(r => [r.id, r]));
+                const ordered = [];
+                order.forEach(id => {
+                    if (map.has(id)) {
+                        ordered.push(map.get(id));
+                        map.delete(id);
+                    }
+                });
+                map.forEach(val => ordered.push(val));
+                allRows = ordered;
+            }
+
+            return allRows;
+        }
+
+        function renderNoPhotos() {
+            const listEl = document.getElementById('list-nophotos');
+            if (!listEl) return;
+
+            let allRows = getOrderedNoPhotos();
+
+            if (currentSearch) {
+                allRows = allRows.filter(r => (r.title || '').toLowerCase().includes(currentSearch));
+            }
+            if (currentSort === 'title_asc') {
+                allRows.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+            }
+
+            if (allRows.length === 0) {
+                listEl.innerHTML = getEmptyHtml();
+                return;
+            }
+
+            listEl.innerHTML = allRows.map((row, idx) => {
+                const isChecked = !!appData.checkedMap[row.id];
+                return `
+                    <div class="nophotos-item ${isChecked ? 'checked' : ''}" data-np-id="${row.id}">
+                        <span class="np-num">${idx + 1}.</span>
+                        <label class="np-check-wrap" onpointerdown="event.stopPropagation()">
+                            <input type="checkbox" class="np-checkbox" ${isChecked ? 'checked' : ''} onchange="toggleNoPhotoCheck('${row.id}', this.checked)">
+                        </label>
+                        <span class="np-title">${escapeHtml(row.title)}</span>
+                        <div class="np-actions" onpointerdown="event.stopPropagation()">
+                            <button class="np-btn" onclick="editNoPhoto('${row.section}', '${row.id}', ${row.isCustom})" title="${t('edit')}">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button class="np-btn del" onclick="deleteFromNoPhotos('${row.section}', '${row.id}', ${row.isCustom})" title="${t('delete')}">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
             }).join('');
+        }
+
+        function editNoPhoto(section, id, isCustom) {
+            const targetArr = isCustom ? appData.customNoPhotos : appData[section];
+            if (!Array.isArray(targetArr)) return;
+            const item = targetArr.find(i => i.id === id);
+            if (!item) return;
+
+            const newTitle = prompt(t('edit') + ':', item.title);
+            if (newTitle === null) return;
+            const trimmed = newTitle.trim();
+            if (!trimmed) return;
+
+            item.title = trimmed;
+            saveData();
+            renderAll();
+        }
+
+        function toggleNoPhotoCheck(id, checked) {
+            if (checked) appData.checkedMap[id] = true;
+            else delete appData.checkedMap[id];
+            saveData();
+            renderNoPhotos();
+        }
+
+        function addNoPhotoPrompt() {
+            const title = prompt(t('promptNoPhoto'));
+            if (!title || !title.trim()) return;
+            const id = 'np_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+            appData.customNoPhotos.push({ id, title: title.trim() });
+            if (Array.isArray(appData.noPhotosOrder)) appData.noPhotosOrder.push(id);
+            saveData();
+            renderAll();
+        }
+
+        function deleteFromNoPhotos(section, id, isCustom) {
+            if (isCustom) {
+                const item = appData.customNoPhotos.find(i => i.id === id);
+                if (!item) return;
+                if (confirm(`${t('confirmDeletePrefix')} "${item.title}"?`)) {
+                    appData.customNoPhotos = appData.customNoPhotos.filter(i => i.id !== id);
+                    appData.noPhotosOrder = (appData.noPhotosOrder || []).filter(x => x !== id);
+                    delete appData.checkedMap[id];
+                    saveData();
+                    renderAll();
+                }
+            } else {
+                deleteItem(section, id);
+            }
         }
 
         function escapeHtml(text) {
@@ -1453,11 +2156,12 @@
         }
 
         function renderAll() {
-            ['movies', 'marvel', 'series', 'watchlist'].forEach(renderSection);
-            updateCounts();
+            ['all', 'movies', 'marvel', 'series', 'watchlist', 'trash'].forEach(renderSection);
+            renderNoPhotos();
+            updateCountsAndStats();
         }
 
-        // ===== DRAG / REORDER + DOUBLE TAP NOTE =====
+        // ===== CARDS DRAG / REORDER + DOUBLE TAP NOTE =====
         const dragToolbar = document.getElementById('dragToolbar');
         let pressTimer = null;
         let lastTouchTime = 0;
@@ -1492,7 +2196,7 @@
             if (isModalOpen()) return;
 
             const card = getCardFromEvent(e);
-            if (!card) return;
+            if (!card || card.dataset.section === 'trash') return;
 
             clearSelectedCard();
 
@@ -1503,9 +2207,12 @@
             dragState.moved = false;
             dragState.tapCard = card;
 
-            pressTimer = setTimeout(() => {
-                activateDrag(card);
-            }, 420);
+            const activeTab = document.querySelector('.nav-tab.active').dataset.section;
+            if (activeTab !== 'all' && !currentSearch && currentSort === 'default') {
+                pressTimer = setTimeout(() => {
+                    activateDrag(card);
+                }, 500);
+            }
         }
 
         function activateDrag(card) {
@@ -1570,11 +2277,8 @@
             const [movedItem] = arr.splice(draggedItemIdx, 1);
             arr.splice(targetItemIdx, 0, movedItem);
 
-            if (fromIdx < toIdx) {
-                targetCard.after(draggedCard);
-            } else {
-                targetCard.before(draggedCard);
-            }
+            if (fromIdx < toIdx) targetCard.after(draggedCard);
+            else targetCard.before(draggedCard);
             saveData();
         }
 
@@ -1582,21 +2286,17 @@
             if (e.type === 'mouseup' && Date.now() - lastTouchTime < 700) return;
             if (e.type === 'touchend') lastTouchTime = Date.now();
 
-            const hadTimer = !!pressTimer;
+            const hadTimer = !!pressTimer || !dragState.moved;
             if (pressTimer) {
                 clearTimeout(pressTimer);
                 pressTimer = null;
             }
 
             if (!dragState.active) {
-                // ضغطتان سريعتان تفتح الملاحظة
                 if (hadTimer && !dragState.longPressTriggered && !dragState.moved && dragState.tapCard) {
                     const card = dragState.tapCard;
                     const now = Date.now();
-                    const sameCard = (lastTapCard === card);
-                    const withinTime = (now - lastTapTime) < DOUBLE_TAP_DELAY;
-
-                    if (sameCard && withinTime) {
+                    if (lastTapCard === card && (now - lastTapTime) < DOUBLE_TAP_DELAY) {
                         lastTapCard = null;
                         lastTapTime = 0;
                         if (card.isConnected && !isModalOpen()) {
@@ -1615,16 +2315,9 @@
                 dragState.selectedCard.classList.remove('dragging');
                 dragState.selectedCard.style.pointerEvents = '';
             }
-
             dragState.active = false;
-
-            if (dragState.moved) {
-                finishDrag();
-            } else {
-                if (dragState.selectedCard) {
-                    dragState.selectedCard.classList.add('selected-reorder');
-                }
-            }
+            if (dragState.moved) finishDrag();
+            else if (dragState.selectedCard) dragState.selectedCard.classList.add('selected-reorder');
         }
 
         function moveDragged(position) {
@@ -1638,13 +2331,8 @@
             const [moved] = arr.splice(idx, 1);
             const parent = card.parentElement;
 
-            if (position === 'top') {
-                arr.unshift(moved);
-                parent.prepend(card);
-            } else if (position === 'bottom') {
-                arr.push(moved);
-                parent.append(card);
-            }
+            if (position === 'top') { arr.unshift(moved); parent.prepend(card); }
+            else if (position === 'bottom') { arr.push(moved); parent.append(card); }
 
             if (navigator.vibrate) navigator.vibrate(25);
             saveData();
@@ -1662,11 +2350,8 @@
             dragToolbar.classList.remove('active');
         }
 
-        function finishDrag(silent) {
-            if (pressTimer) {
-                clearTimeout(pressTimer);
-                pressTimer = null;
-            }
+        function finishDrag() {
+            if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
             if (dragState.selectedCard) {
                 dragState.selectedCard.classList.remove('dragging', 'selected-reorder');
                 dragState.selectedCard.style.pointerEvents = '';
@@ -1698,6 +2383,89 @@
             if (dragState.selectedCard) finishDrag();
         });
 
+        // ===== NO PHOTOS LONG-PRESS REORDER =====
+        let npPressTimer = null;
+        let npDragEl = null;
+        let npStartX = 0, npStartY = 0;
+
+        function saveNoPhotosOrderFromDOM() {
+            const listEl = document.getElementById('list-nophotos');
+            if (!listEl) return;
+            const ids = Array.from(listEl.querySelectorAll('.nophotos-item')).map(el => el.dataset.npId);
+            appData.noPhotosOrder = ids;
+            listEl.querySelectorAll('.nophotos-item .np-num').forEach((el, i) => {
+                el.textContent = `${i + 1}.`;
+            });
+            saveData();
+        }
+
+        function npStart(e) {
+            if (currentSearch || currentSort !== 'default' || isModalOpen()) return;
+            const target = e.touches ? e.touches[0].target : e.target;
+            if (!target || target.closest('button') || target.closest('input') || target.closest('label')) return;
+            const item = target.closest('.nophotos-item');
+            if (!item) return;
+
+            const pt = e.touches ? e.touches[0] : e;
+            npStartX = pt.clientX;
+            npStartY = pt.clientY;
+
+            npPressTimer = setTimeout(() => {
+                npDragEl = item;
+                if (navigator.vibrate) navigator.vibrate(35);
+                item.classList.add('dragging');
+                item.style.pointerEvents = 'none';
+            }, 450);
+        }
+
+        function npMove(e) {
+            const pt = e.touches ? e.touches[0] : e;
+            if (!npDragEl && npPressTimer) {
+                if (Math.abs(pt.clientX - npStartX) > 12 || Math.abs(pt.clientY - npStartY) > 12) {
+                    clearTimeout(npPressTimer);
+                    npPressTimer = null;
+                }
+                return;
+            }
+            if (!npDragEl) return;
+            if (e.cancelable) e.preventDefault();
+
+            const el = document.elementFromPoint(pt.clientX, pt.clientY);
+            if (!el) return;
+            const targetItem = el.closest('.nophotos-item');
+            if (!targetItem || targetItem === npDragEl) return;
+
+            const parent = npDragEl.parentElement;
+            const items = Array.from(parent.querySelectorAll('.nophotos-item'));
+            const fromIdx = items.indexOf(npDragEl);
+            const toIdx = items.indexOf(targetItem);
+            if (fromIdx < toIdx) targetItem.after(npDragEl);
+            else targetItem.before(npDragEl);
+
+            saveNoPhotosOrderFromDOM();
+        }
+
+        function npEnd() {
+            if (npPressTimer) {
+                clearTimeout(npPressTimer);
+                npPressTimer = null;
+            }
+            if (npDragEl) {
+                npDragEl.classList.remove('dragging');
+                npDragEl.style.pointerEvents = '';
+                npDragEl = null;
+            }
+        }
+
+        document.addEventListener('touchstart', npStart, { passive: true });
+        document.addEventListener('touchmove', npMove, { passive: false });
+        document.addEventListener('touchend', npEnd);
+        document.addEventListener('touchcancel', npEnd);
+
+        document.addEventListener('mousedown', npStart);
+        document.addEventListener('mousemove', npMove);
+        document.addEventListener('mouseup', npEnd);
+
         // ===== NOTE MODAL =====
         let activeNoteSection = null;
         let activeNoteId = null;
@@ -1712,12 +2480,8 @@
             document.getElementById('noteModalTitle').textContent = item.title;
 
             const posterEl = document.getElementById('noteModalPoster');
-            if (item.poster) {
-                posterEl.src = item.poster;
-                posterEl.style.display = 'block';
-            } else {
-                posterEl.style.display = 'none';
-            }
+            if (item.poster) { posterEl.src = item.poster; posterEl.style.display = 'block'; }
+            else { posterEl.style.display = 'none'; }
 
             const metaParts = [];
             if (item.year) metaParts.push(`<span><i class="fa-regular fa-calendar"></i> ${escapeHtml(item.year)}</span>`);
@@ -1725,7 +2489,6 @@
             document.getElementById('noteModalMeta').innerHTML = metaParts.join('');
 
             document.getElementById('noteText').value = item.note || '';
-
             document.getElementById('noteModalOverlay').classList.add('active');
             setTimeout(() => document.getElementById('noteText').focus(), 100);
         }
@@ -1846,7 +2609,6 @@
                 urlInput.placeholder = t('uploadedFromGallery');
                 renderPosterUI();
             } catch (err) {
-                console.warn('image error', err);
                 alert(t('imageError'));
             }
         }
@@ -1865,22 +2627,10 @@
             this.value = '';
         });
 
-        dz.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            dz.classList.add('dragover');
-        });
-
-        dz.addEventListener('dragleave', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            dz.classList.remove('dragover');
-        });
-
+        dz.addEventListener('dragover', (e) => { e.preventDefault(); e.stopPropagation(); dz.classList.add('dragover'); });
+        dz.addEventListener('dragleave', (e) => { e.preventDefault(); e.stopPropagation(); dz.classList.remove('dragover'); });
         dz.addEventListener('drop', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            dz.classList.remove('dragover');
+            e.preventDefault(); e.stopPropagation(); dz.classList.remove('dragover');
             const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
             if (file) handlePosterFile(file);
         });
@@ -1895,8 +2645,7 @@
         });
 
         document.getElementById('itemPoster').addEventListener('input', function() {
-            const v = this.value.trim();
-            modalPosterValue = v;
+            modalPosterValue = this.value.trim();
             renderPosterUI();
         });
 
@@ -1906,11 +2655,7 @@
             for (const it of items) {
                 if (it.type && it.type.startsWith('image/')) {
                     const file = it.getAsFile();
-                    if (file) {
-                        e.preventDefault();
-                        handlePosterFile(file);
-                        break;
-                    }
+                    if (file) { e.preventDefault(); handlePosterFile(file); break; }
                 }
             }
         });
@@ -1918,23 +2663,16 @@
         // ===== MODAL & CRUD =====
         function openModal(sectionKey) {
             finishDrag();
-            const modal = document.getElementById('modalOverlay');
-            const title = document.getElementById('modalTitle');
-            const sectionSelect = document.getElementById('itemSection');
-            
             document.getElementById('editId').value = '';
             document.getElementById('editSection').value = sectionKey;
             document.getElementById('itemTitle').value = '';
             document.getElementById('itemYear').value = '';
             document.getElementById('itemImdb').value = '';
-            
             setModalPoster('');
 
-            title.innerHTML = `<i class="fa-solid fa-plus"></i> ${t('modalAddTitle')}`;
-            sectionSelect.value = sectionKey;
-            sectionSelect.disabled = false;
-            
-            modal.classList.add('active');
+            document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-plus"></i> ${t('modalAddTitle')}`;
+            document.getElementById('itemSection').value = sectionKey;
+            document.getElementById('modalOverlay').classList.add('active');
             setTimeout(() => document.getElementById('itemTitle').focus(), 100);
         }
 
@@ -1953,19 +2691,13 @@
             const imdb = document.getElementById('itemImdb').value.trim();
             const sectionKey = document.getElementById('itemSection').value;
             
-            if (!title) {
-                alert(t('alertTitle'));
-                return;
-            }
+            if (!title) { alert(t('alertTitle')); return; }
 
             const existing = editId ? (appData[editSection] || []).find(i => i.id === editId) : null;
 
             const newItem = normalizeItem({
                 id: editId || 'item_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
-                title: title,
-                poster: poster,
-                year: year,
-                imdb: imdb,
+                title, poster, year, imdb,
                 note: existing ? (existing.note || '') : ''
             });
 
@@ -1984,12 +2716,10 @@
             saveData();
             renderAll();
             closeModal();
-            
-            document.querySelector(`.nav-tab[data-section="${sectionKey}"]`).click();
         });
 
         function editItem(sectionKey, id) {
-            const item = appData[sectionKey].find(i => i.id === id);
+            const item = (appData[sectionKey] || []).find(i => i.id === id);
             if (!item) return;
 
             document.getElementById('editId').value = id;
@@ -1998,21 +2728,65 @@
             document.getElementById('itemYear').value = item.year || '';
             document.getElementById('itemImdb').value = item.imdb || '';
             document.getElementById('itemSection').value = sectionKey;
-
             setModalPoster(item.poster || '');
             
             document.getElementById('modalTitle').innerHTML = `<i class="fa-solid fa-pen"></i> ${t('modalEditTitle')}`;
-            document.getElementById('itemSection').disabled = false;
-            
             document.getElementById('modalOverlay').classList.add('active');
         }
 
+        function moveWatchlistToMovies(id) {
+            const item = (appData.watchlist || []).find(i => i.id === id);
+            if (!item) return;
+            appData.watchlist = appData.watchlist.filter(i => i.id !== id);
+            appData.movies.unshift(item);
+            saveData();
+            renderAll();
+        }
+
         function deleteItem(sectionKey, id) {
-            const item = appData[sectionKey].find(i => i.id === id);
+            const item = (appData[sectionKey] || []).find(i => i.id === id);
             if (!item) return;
             
             if (confirm(`${t('confirmDeletePrefix')} "${item.title}"?`)) {
                 appData[sectionKey] = appData[sectionKey].filter(i => i.id !== id);
+                appData.trash.unshift({ ...item, originalSection: sectionKey });
+                saveData();
+                renderAll();
+            }
+        }
+
+        function restoreItem(id) {
+            const item = (appData.trash || []).find(i => i.id === id);
+            if (!item) return;
+            appData.trash = appData.trash.filter(i => i.id !== id);
+            const targetSec = ['movies', 'marvel', 'series', 'watchlist'].includes(item.originalSection)
+                ? item.originalSection
+                : 'movies';
+            appData[targetSec].unshift(normalizeItem({ ...item, originalSection: '' }));
+            saveData();
+            renderAll();
+        }
+
+        function deleteForever(id) {
+            const item = (appData.trash || []).find(i => i.id === id);
+            if (!item) return;
+            if (confirm(`${t('confirmDeleteForever')} "${item.title}"?`)) {
+                appData.trash = appData.trash.filter(i => i.id !== id);
+                appData.noPhotosOrder = (appData.noPhotosOrder || []).filter(x => x !== id);
+                delete appData.checkedMap[id];
+                saveData();
+                renderAll();
+            }
+        }
+
+        function emptyTrash() {
+            if (!appData.trash || appData.trash.length === 0) return;
+            if (confirm(t('confirmEmptyTrash'))) {
+                appData.trash.forEach(it => {
+                    delete appData.checkedMap[it.id];
+                    appData.noPhotosOrder = (appData.noPhotosOrder || []).filter(x => x !== it.id);
+                });
+                appData.trash = [];
                 saveData();
                 renderAll();
             }
